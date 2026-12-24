@@ -1,39 +1,33 @@
 package com.brand.blockus.datagen;
 
+import com.brand.blockus.Blockus;
 import com.brand.blockus.datagen.providers.*;
+import com.brand.blockus.worldgen.BlockusWorldgenFeatures;
 import com.brand.blockus.worldgen.BlockusWorldgenProvider;
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
-import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-public class BlockusDatagen implements DataGeneratorEntrypoint {
-    @Override
-    public void onInitializeDataGenerator(FabricDataGenerator dataGenerator) {
+import java.util.List;
+import java.util.Set;
 
-        final FabricDataGenerator.Pack pack = dataGenerator.createPack();
-        pack.addProvider(BlockusRecipeProvider::new);
-        pack.addProvider(VanillaRecipeOverride::new);
+public class BlockusDatagen {
+    public static void gatherData(GatherDataEvent.Client event) {
+        event.createDatapackRegistryObjects(new RegistrySetBuilder()
+            .add(Registries.CONFIGURED_FEATURE, BlockusWorldgenProvider::bootstrapConfiguredFeatures)
+            .add(Registries.PLACED_FEATURE, BlockusWorldgenProvider::bootstrapPlacedFeatures)
+            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, BlockusWorldgenFeatures::bootstrap), Set.of(Blockus.MOD_ID));
 
-        BlockusBlockTagProvider blockTags = pack.addProvider(BlockusBlockTagProvider::new);
-        pack.addProvider((output, registries) -> new BlockusItemTagProvider(output, registries, blockTags));
-
-        pack.addProvider(BlockusBlockLootTableProvider::new);
-        pack.addProvider(BlockusWorldgenProvider::new);
-        pack.addProvider(BlockusLangEnProvider::new);
-        pack.addProvider(BlockusModelProvider::new);
-//        pack.addProvider(BlockusPromenadeBlockLootTableProvider::new);
-    }
-
-    @Override
-    public void buildRegistry(RegistrySetBuilder registryBuilder) {
-        registryBuilder.add(Registries.CONFIGURED_FEATURE, BlockusWorldgenProvider::bootstrapConfiguredFeatures);
-        registryBuilder.add(Registries.PLACED_FEATURE, BlockusWorldgenProvider::bootstrapPlacedFeatures);
-    }
-
-    public static ResourceCondition getLoadCondition(String... modIds) {
-        return ResourceConditions.allModsLoaded(modIds);
+        event.createProvider(BlockusRecipeProvider::new);
+        event.createProvider(VanillaRecipeOverride::new);
+        event.createBlockAndItemTags(BlockusBlockTagProvider::new, BlockusItemTagProvider::new);
+        event.createProvider(BlockusDataMapProvider::new);
+        event.createProvider((output, registries) -> new LootTableProvider(output, Set.of(),
+            List.of(new LootTableProvider.SubProviderEntry(BlockusBlockLootTableProvider::new, LootContextParamSets.BLOCK)), registries));
+        event.createProvider(BlockusLangEnProvider::new);
+        event.createProvider(BlockusModelProvider::new);
     }
 }

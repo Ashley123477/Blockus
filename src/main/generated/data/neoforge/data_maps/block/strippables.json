@@ -1,0 +1,46 @@
+{
+  "values": {
+    "blockus:acacia_post": {
+      "stripped_block": "blockus:stripped_acacia_post"
+    },
+    "blockus:birch_post": {
+      "stripped_block": "blockus:stripped_birch_post"
+    },
+    "blockus:cherry_post": {
+      "stripped_block": "blockus:stripped_cherry_post"
+    },
+    "blockus:crimson_post": {
+      "stripped_block": "blockus:stripped_crimson_post"
+    },
+    "blockus:dark_oak_post": {
+      "stripped_block": "blockus:stripped_dark_oak_post"
+    },
+    "blockus:jungle_post": {
+      "stripped_block": "blockus:stripped_jungle_post"
+    },
+    "blockus:mangrove_post": {
+      "stripped_block": "blockus:stripped_mangrove_post"
+    },
+    "blockus:oak_post": {
+      "stripped_block": "blockus:stripped_oak_post"
+    },
+    "blockus:pale_oak_post": {
+      "stripped_block": "blockus:stripped_pale_oak_post"
+    },
+    "blockus:spruce_post": {
+      "stripped_block": "blockus:stripped_spruce_post"
+    },
+    "blockus:warped_post": {
+      "stripped_block": "blockus:stripped_warped_post"
+    },
+    "blockus:white_oak_log": {
+      "stripped_block": "blockus:stripped_white_oak_log"
+    },
+    "blockus:white_oak_post": {
+      "stripped_block": "blockus:stripped_white_oak_post"
+    },
+    "blockus:white_oak_wood": {
+      "stripped_block": "blockus:stripped_white_oak_wood"
+    }
+  }
+}

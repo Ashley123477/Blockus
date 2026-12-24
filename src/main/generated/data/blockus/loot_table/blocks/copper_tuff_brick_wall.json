@@ -16,5 +16,6 @@
       ],
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "blockus:blocks/copper_tuff_brick_wall"
 }

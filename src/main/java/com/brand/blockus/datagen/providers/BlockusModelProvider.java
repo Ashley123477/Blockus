@@ -11,10 +11,9 @@ import com.brand.blockus.registry.content.bundles.*;
 import com.brand.blockus.utils.BlockusBlockStateProperties;
 import com.brand.blockus.utils.helper.BlockOrder;
 import com.brand.blockus.utils.helper.WoodMaps;
-import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -23,8 +22,10 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -33,15 +34,28 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.WallSide;
 
+import java.util.stream.Stream;
+
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
-public class BlockusModelProvider extends FabricModelProvider {
+public class BlockusModelProvider extends ModelProvider {
 
-    public BlockusModelProvider(FabricPackOutput output) {
-        super(output);
+    public BlockusModelProvider(PackOutput output) {
+        super(output, Blockus.MOD_ID);
+    }
+
+    // these two have handwritten blockstates
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return super.getKnownBlocks().filter(block -> block.value() != BlockusBlocks.PATH && block.value() != BlockusBlocks.WOODEN_FRAME);
     }
 
     @Override
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        generateBlockStateModels(blockModels);
+        generateItemModels(itemModels);
+    }
+
     public void generateBlockStateModels(BlockModelGenerators modelGenerator) {
 
         BlockusFamilies.getAllFamilies().filter(BlockFamily::shouldGenerateModel).forEach((family) -> {
@@ -558,7 +572,6 @@ public class BlockusModelProvider extends FabricModelProvider {
         modelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(BlockusBlocks.SNOW_PATH, createRotatedVariants(plainModel(ModelLocationUtils.getModelLocation(BlockusBlocks.SNOW_PATH)))));
     }
 
-    @Override
     public void generateItemModels(ItemModelGenerators modelGenerator) {
         modelGenerator.generateFlatItem(BlockusItems.CHARRED_BOAT, ModelTemplates.FLAT_ITEM);
         modelGenerator.generateFlatItem(BlockusItems.CHARRED_CHEST_BOAT, ModelTemplates.FLAT_ITEM);

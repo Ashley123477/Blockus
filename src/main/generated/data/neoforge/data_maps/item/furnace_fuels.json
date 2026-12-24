@@ -1,0 +1,739 @@
+{
+  "values": {
+    "blockus:acacia_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:acacia_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:acacia_grate": {
+      "burn_time": 300
+    },
+    "blockus:acacia_lattice": {
+      "burn_time": 300
+    },
+    "blockus:acacia_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:acacia_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:acacia_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:acacia_post": {
+      "burn_time": 150
+    },
+    "blockus:acacia_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:bamboo_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:bamboo_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:bamboo_grate": {
+      "burn_time": 300
+    },
+    "blockus:bamboo_lattice": {
+      "burn_time": 300
+    },
+    "blockus:bamboo_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:birch_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:birch_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:birch_grate": {
+      "burn_time": 300
+    },
+    "blockus:birch_lattice": {
+      "burn_time": 300
+    },
+    "blockus:birch_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:birch_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:birch_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:birch_post": {
+      "burn_time": 150
+    },
+    "blockus:birch_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:black_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:black_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:black_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:black_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:blue_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:blue_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:blue_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:blue_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:brown_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:brown_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:brown_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:brown_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:charcoal_block": {
+      "burn_time": 16000
+    },
+    "blockus:charred_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:charred_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:charred_grate": {
+      "burn_time": 300
+    },
+    "blockus:charred_lattice": {
+      "burn_time": 300
+    },
+    "blockus:charred_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:cherry_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:cherry_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:cherry_grate": {
+      "burn_time": 300
+    },
+    "blockus:cherry_lattice": {
+      "burn_time": 300
+    },
+    "blockus:cherry_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:cherry_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:cherry_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:cherry_post": {
+      "burn_time": 150
+    },
+    "blockus:cherry_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:crimson_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:crimson_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:crimson_grate": {
+      "burn_time": 300
+    },
+    "blockus:crimson_lattice": {
+      "burn_time": 300
+    },
+    "blockus:crimson_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:cyan_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:cyan_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:cyan_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:cyan_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:dark_oak_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_grate": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_lattice": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:dark_oak_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:dark_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:dark_oak_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:framed_paper_block": {
+      "burn_time": 300
+    },
+    "blockus:gray_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:gray_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:gray_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:gray_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:green_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:green_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:green_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:green_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:jungle_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:jungle_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:jungle_grate": {
+      "burn_time": 300
+    },
+    "blockus:jungle_lattice": {
+      "burn_time": 300
+    },
+    "blockus:jungle_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:jungle_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:jungle_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:jungle_post": {
+      "burn_time": 150
+    },
+    "blockus:jungle_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:legacy_coal_block": {
+      "burn_time": 16000
+    },
+    "blockus:light_blue_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:light_blue_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:light_blue_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:light_blue_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:light_gray_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:light_gray_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:light_gray_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:light_gray_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:lime_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:lime_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:lime_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:lime_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:magenta_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:magenta_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:magenta_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:magenta_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:mangrove_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_grate": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_lattice": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:mangrove_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mangrove_post": {
+      "burn_time": 150
+    },
+    "blockus:mangrove_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:mossy_acacia_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_acacia_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_acacia_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_bamboo_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_bamboo_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_bamboo_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_birch_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_birch_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_birch_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_cherry_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_cherry_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_cherry_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_dark_oak_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_dark_oak_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_dark_oak_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_jungle_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_jungle_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_jungle_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_mangrove_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_mangrove_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_mangrove_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_oak_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_oak_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_oak_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_pale_oak_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_pale_oak_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_pale_oak_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_raw_bamboo_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_raw_bamboo_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_raw_bamboo_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_spruce_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_spruce_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_spruce_stairs": {
+      "burn_time": 300
+    },
+    "blockus:mossy_white_oak_planks": {
+      "burn_time": 300
+    },
+    "blockus:mossy_white_oak_slab": {
+      "burn_time": 150
+    },
+    "blockus:mossy_white_oak_stairs": {
+      "burn_time": 300
+    },
+    "blockus:oak_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:oak_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:oak_grate": {
+      "burn_time": 300
+    },
+    "blockus:oak_lattice": {
+      "burn_time": 300
+    },
+    "blockus:oak_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:oak_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:oak_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:oak_post": {
+      "burn_time": 150
+    },
+    "blockus:oak_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:orange_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:orange_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:orange_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:orange_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:pale_oak_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_grate": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_lattice": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:pale_oak_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:pale_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:pale_oak_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:paper_block": {
+      "burn_time": 400
+    },
+    "blockus:paper_door": {
+      "burn_time": 100
+    },
+    "blockus:paper_lamp": {
+      "burn_time": 300
+    },
+    "blockus:paper_trapdoor": {
+      "burn_time": 150
+    },
+    "blockus:paper_wall": {
+      "burn_time": 150
+    },
+    "blockus:pink_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:pink_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:pink_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:pink_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:purple_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:purple_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:purple_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:purple_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:raw_bamboo_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_fence": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_fence_gate": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_grate": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_lattice": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:raw_bamboo_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_shelf": {
+      "burn_time": 300
+    },
+    "blockus:raw_bamboo_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:red_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:red_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:red_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:red_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:spruce_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:spruce_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:spruce_grate": {
+      "burn_time": 300
+    },
+    "blockus:spruce_lattice": {
+      "burn_time": 300
+    },
+    "blockus:spruce_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:spruce_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:spruce_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:spruce_post": {
+      "burn_time": 150
+    },
+    "blockus:spruce_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:stripped_acacia_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_birch_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_cherry_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_dark_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_jungle_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_mangrove_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_pale_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_spruce_post": {
+      "burn_time": 150
+    },
+    "blockus:stripped_white_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:warped_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:warped_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:warped_grate": {
+      "burn_time": 300
+    },
+    "blockus:warped_lattice": {
+      "burn_time": 300
+    },
+    "blockus:warped_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:white_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:white_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:white_oak_cross_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_diagonal_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_fence": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_fence_gate": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_grate": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_lattice": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_mosaic": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_mosaic_slab": {
+      "burn_time": 150
+    },
+    "blockus:white_oak_mosaic_stairs": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_post": {
+      "burn_time": 150
+    },
+    "blockus:white_oak_shelf": {
+      "burn_time": 300
+    },
+    "blockus:white_oak_timber_frame": {
+      "burn_time": 300
+    },
+    "blockus:white_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:white_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:wooden_frame": {
+      "burn_time": 300
+    },
+    "blockus:yellow_gingham_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:yellow_gingham_wool_stairs": {
+      "burn_time": 100
+    },
+    "blockus:yellow_patterned_wool_slab": {
+      "burn_time": 50
+    },
+    "blockus:yellow_patterned_wool_stairs": {
+      "burn_time": 100
+    },
+    "minecraft:dried_kelp": {
+      "burn_time": 200
+    },
+    "minecraft:paper": {
+      "burn_time": 100
+    }
+  }
+}

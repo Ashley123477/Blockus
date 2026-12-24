@@ -16,5 +16,6 @@
       ],
       "rolls": 1.0
     }
-  ]
+  ],
+  "random_sequence": "blockus:blocks/jungle_diagonal_timber_frame"
 }

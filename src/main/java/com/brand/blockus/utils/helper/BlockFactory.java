@@ -1,5 +1,6 @@
 package com.brand.blockus.utils.helper;
 
+import com.brand.blockus.Blockus;
 import com.brand.blockus.blocks.base.LargeFlowerPotBlock;
 import com.brand.blockus.blocks.base.SmallHedgeBlock;
 import com.brand.blockus.blocks.base.amethyst.AmethystSlabBlock;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -286,6 +288,14 @@ public class BlockFactory {
 
     public static Block registerLegacy(String id, BlockBehaviour.Properties properties, String version) {
         return registerLegacy(id, null, properties, version);
+    }
+
+    public static WoodType woodType(String name, WoodType base) {
+        String id = Blockus.id(name).toString();
+        BlockSetType set = base.setType();
+        BlockSetType setType = BlockSetType.register(new BlockSetType(id, set.canOpenByHand(), set.canOpenByWindCharge(), set.canButtonBeActivatedByArrows(), set.pressurePlateSensitivity(),
+            set.soundType(), set.doorClose(), set.doorOpen(), set.trapdoorClose(), set.trapdoorOpen(), set.pressurePlateClickOff(), set.pressurePlateClickOn(), set.buttonClickOff(), set.buttonClickOn()));
+        return WoodType.register(new WoodType(id, setType, base.soundType(), base.hangingSignSoundType(), base.fenceGateClose(), base.fenceGateOpen()));
     }
 
     public static boolean always(BlockState state, BlockGetter world, BlockPos pos) {

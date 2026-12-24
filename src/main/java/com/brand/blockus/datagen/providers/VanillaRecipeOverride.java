@@ -1,18 +1,16 @@
 package com.brand.blockus.datagen.providers;
 
 import com.brand.blockus.registry.content.BlockusBlocks;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
 
-public class VanillaRecipeOverride extends FabricRecipeProvider {
-    public VanillaRecipeOverride(FabricPackOutput result, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class VanillaRecipeOverride extends RecipeProvider.Runner {
+    public VanillaRecipeOverride(PackOutput result, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(result, registriesFuture);
     }
 
@@ -31,10 +29,5 @@ public class VanillaRecipeOverride extends FabricRecipeProvider {
     @Override
     public String getName() {
         return "Vanilla Recipes Override";
-    }
-
-    @Override
-    protected Identifier getRecipeIdentifier(Identifier identifier) {
-        return Identifier.withDefaultNamespace(identifier.getPath());
     }
 }

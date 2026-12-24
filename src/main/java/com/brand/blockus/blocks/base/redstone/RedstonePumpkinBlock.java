@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.CarvedPumpkinBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 public class RedstonePumpkinBlock extends CarvedPumpkinBlock {
 
@@ -20,6 +21,8 @@ public class RedstonePumpkinBlock extends CarvedPumpkinBlock {
         return state.getValue(FACING).getOpposite() == direction ? 15 : 0;
     }
 
+    @Override
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
+        return direction == state.getValue(FACING).getOpposite();
+    }
 }
-
-

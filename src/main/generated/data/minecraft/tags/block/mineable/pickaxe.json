@@ -1,5 +1,5 @@
 {
-  "fabric:remove": [
+  "remove": [
     "blockus:snow_brick_wall"
   ],
   "values": [

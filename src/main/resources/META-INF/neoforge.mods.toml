@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0-only"
+issueTrackerURL="https://github.com/Ashley123477/Blockus/issues"
+
+[[mods]]
+modId="blockus"
+version="${version}"
+displayName="Blockus (unofficial NeoForge port)"
+iconFile="assets/blockus/icon.png"
+displayURL="https://github.com/Ashley123477/Blockus"
+authors="Brandcraft"
+credits="Original mod by Brandcraft, ported to NeoForge by Ashley123477. Thanks to Hugman, haykam821, naterbobber (textures), SynthRose (textures), shedaniel, TelepathicGrunt and YanisBft."
+description='''A mod that mainly adds blocks! This is an unofficial NeoForge port, please do not report problems with it to Brandcraft.'''
+
+[[mixins]]
+config="blockus.mixin.json"
+
+[[dependencies.blockus]]
+	modId="neoforge"
+	type="required"
+	versionRange="[26.1.2.130,)"
+	ordering="AFTER"
+	side="BOTH"
+
+[[dependencies.blockus]]
+	modId="minecraft"
+	type="required"
+	versionRange="[26.1.2]"
+	ordering="NONE"
+	side="BOTH"

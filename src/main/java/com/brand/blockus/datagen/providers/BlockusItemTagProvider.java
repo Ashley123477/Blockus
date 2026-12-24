@@ -1,17 +1,15 @@
 package com.brand.blockus.datagen.providers;
 
+import com.brand.blockus.Blockus;
 import com.brand.blockus.registry.content.BlockusItems;
 import com.brand.blockus.registry.content.bundles.WoodBundle;
 import com.brand.blockus.registry.tag.BlockusBlockTags;
 import com.brand.blockus.registry.tag.BlockusItemTags;
 import com.brand.blockus.utils.helper.BlockOrder;
 import com.brand.blockus.utils.helper.WoodMaps;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -21,14 +19,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 
 import java.util.concurrent.CompletableFuture;
 
 import static com.brand.blockus.registry.content.BlockusBlocks.*;
 
-public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
-    public BlockusItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, BlockTagsProvider blockTagProvider) {
-        super(output, registriesFuture, blockTagProvider);
+public class BlockusItemTagProvider extends BlockTagCopyingItemTagProvider {
+    public BlockusItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture, CompletableFuture<TagLookup<Block>> blockTags) {
+        super(output, registriesFuture, blockTags, Blockus.MOD_ID);
     }
 
     @Override
@@ -40,15 +40,15 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         this.copy(BlockusBlockTags.ALL_PATTERNED_WOOLS, BlockusItemTags.ALL_PATTERNED_WOOLS);
         this.copy(BlockusBlockTags.HEDGES, BlockusItemTags.HEDGES);
         this.copy(BlockusBlockTags.SOUL_SOILS, BlockusItemTags.SOUL_SOILS);
-        this.valueLookupBuilder(BlockusItemTags.STAINED_STONE_BRICKS)
+        this.tag(BlockusItemTags.STAINED_STONE_BRICKS)
             .add(Items.STONE_BRICKS);
         for (DyeColor color : BlockOrder.COLOR) {
-            valueLookupBuilder(BlockusItemTags.STAINED_STONE_BRICKS).add(STAINED_STONE_BRICKS.colorMap().get(color).block().asItem());
+            tag(BlockusItemTags.STAINED_STONE_BRICKS).add(STAINED_STONE_BRICKS.colorMap().get(color).block().asItem());
         }
         this.copy(BlockusBlockTags.WARPED_NETHER_GRASS, BlockusItemTags.WARPED_NETHER_GRASS);
         this.copy(BlockusBlockTags.WHITE_OAK_LOGS, BlockusItemTags.WHITE_OAK_LOGS);
 
-        this.valueLookupBuilder(BlockusItemTags.PLANKS_THAT_CAN_BE_CHARRED)
+        this.tag(BlockusItemTags.PLANKS_THAT_CAN_BE_CHARRED)
             .add(Blocks.OAK_PLANKS.asItem())
             .add(Blocks.SPRUCE_PLANKS.asItem())
             .add(Blocks.BIRCH_PLANKS.asItem())
@@ -65,17 +65,17 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
             if (!wood.data().isBurnable() || wood == WoodMaps.RAW_BAMBOO) continue;
             var herringbonePlanks = HERRINGBONE_PLANKS.bundle().get(wood.getId());
             if (herringbonePlanks != null && wood != WoodMaps.BAMBOO) {
-                this.valueLookupBuilder(BlockusItemTags.HERRINGBONE_PLANKS_THAT_CAN_BE_CHARRED).add(herringbonePlanks.asItem());
+                this.tag(BlockusItemTags.HERRINGBONE_PLANKS_THAT_CAN_BE_CHARRED).add(herringbonePlanks.asItem());
             }
             var woodMosaic = WOODEN_MOSAIC.bundle().get(wood.getId());
             if (woodMosaic != null) {
-                this.valueLookupBuilder(BlockusItemTags.WOODEN_MOSAICS_THAT_CAN_BE_CHARRED).add(woodMosaic.block().asItem());
+                this.tag(BlockusItemTags.WOODEN_MOSAICS_THAT_CAN_BE_CHARRED).add(woodMosaic.block().asItem());
             }
         }
 
         // Conventional Item Tags
-        this.valueLookupBuilder(ConventionalItemTags.CHAINS).add(GOLDEN_CHAIN.asItem());
-        this.copy(ConventionalBlockTags.SMALL_FLOWERS, ConventionalItemTags.SMALL_FLOWERS);
+        this.tag(Tags.Items.CHAINS).add(GOLDEN_CHAIN.asItem());
+        this.copy(Tags.Blocks.FLOWERS_SMALL, Tags.Items.FLOWERS_SMALL);
 
         // Vanilla Tags
         this.copy(BlockTags.OAK_LOGS, ItemTags.OAK_LOGS);
@@ -93,21 +93,21 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         this.copy(BlockTags.LEAVES, ItemTags.LEAVES);
         this.copy(BlockTags.PLANKS, ItemTags.PLANKS);
 
-        this.valueLookupBuilder(ItemTags.BOATS)
+        this.tag(ItemTags.BOATS)
             .add(BlockusItems.RAW_BAMBOO_RAFT.asItem())
             .add(BlockusItems.CHARRED_BOAT.asItem())
             .add(BlockusItems.WHITE_OAK_BOAT.asItem());
 
-        this.valueLookupBuilder(ItemTags.CHEST_BOATS)
+        this.tag(ItemTags.CHEST_BOATS)
             .add(BlockusItems.RAW_BAMBOO_CHEST_RAFT.asItem())
             .add(BlockusItems.CHARRED_CHEST_BOAT.asItem())
             .add(BlockusItems.WHITE_OAK_CHEST_BOAT.asItem());
 
         for (WoodBundle woodBundle : WoodBundle.values()) {
-            this.valueLookupBuilder(ItemTags.WOODEN_DOORS).add(woodBundle.door().asItem());
-            this.valueLookupBuilder(ItemTags.WOODEN_TRAPDOORS).add(woodBundle.trapdoor().asItem());
-            this.valueLookupBuilder(ItemTags.SIGNS).add(woodBundle.sign().asItem());
-            this.valueLookupBuilder(ItemTags.HANGING_SIGNS).add(woodBundle.hangingSign().asItem());
+            this.tag(ItemTags.WOODEN_DOORS).add(woodBundle.door().asItem());
+            this.tag(ItemTags.WOODEN_TRAPDOORS).add(woodBundle.trapdoor().asItem());
+            this.tag(ItemTags.SIGNS).add(woodBundle.sign().asItem());
+            this.tag(ItemTags.HANGING_SIGNS).add(woodBundle.hangingSign().asItem());
         }
 
         this.copy(BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
@@ -118,7 +118,7 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         this.copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
         this.copy(BlockTags.FENCE_GATES, ItemTags.FENCE_GATES);
 
-        var nonFlammableWood = this.valueLookupBuilder(ItemTags.NON_FLAMMABLE_WOOD);
+        var nonFlammableWood = this.tag(ItemTags.NON_FLAMMABLE_WOOD);
         nonFlammableWood
             .add(CHARRED.planks().asItem())
             .add(CHARRED.slab().asItem())
@@ -157,7 +157,7 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
         this.copy(BlockTags.STAIRS, ItemTags.STAIRS);
         this.copy(BlockTags.SLABS, ItemTags.SLABS);
         this.copy(BlockTags.WALLS, ItemTags.WALLS);
-        this.valueLookupBuilder(ItemTags.BUTTONS)
+        this.tag(ItemTags.BUTTONS)
             .add(POLISHED_ANDESITE_BUTTON.asItem())
             .add(POLISHED_DIORITE_BUTTON.asItem())
             .add(POLISHED_GRANITE_BUTTON.asItem())
@@ -170,14 +170,14 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
 
         this.copy(BlockTags.STONE_BUTTONS, ItemTags.STONE_BUTTONS);
 
-        this.valueLookupBuilder(ItemTags.DOORS)
+        this.tag(ItemTags.DOORS)
             .add(PAPER_DOOR.asItem())
             .add(OBSIDIAN_DOOR.asItem())
             .add(CRYING_OBSIDIAN_DOOR.asItem())
             .add(STONE_DOOR.asItem())
             .add(BLACKSTONE_DOOR.asItem());
 
-        this.valueLookupBuilder(ItemTags.TRAPDOORS)
+        this.tag(ItemTags.TRAPDOORS)
             .add(PAPER_TRAPDOOR.asItem())
             .add(OBSIDIAN_TRAPDOOR.asItem())
             .add(CRYING_OBSIDIAN_TRAPDOOR.asItem())
@@ -192,7 +192,7 @@ public class BlockusItemTagProvider extends FabricTagsProvider.ItemTagsProvider 
 
         this.copy(BlockTags.BEE_ATTRACTIVE, ItemTags.BEE_FOOD);
 
-        this.valueLookupBuilder(ItemTags.PIGLIN_LOVED)
+        this.tag(ItemTags.PIGLIN_LOVED)
             .add(LEGACY_GOLD_BLOCK.asItem())
             .add(LEGACY_EXPLOSION_PROOF_GOLD_BLOCK.asItem())
             .add(GOLDEN_CHAIN.asItem())

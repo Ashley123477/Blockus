@@ -1,14 +1,16 @@
 package com.brand.blockus.datagen.providers;
 
+import com.brand.blockus.Blockus;
 import com.brand.blockus.blocks.base.CookieBlock;
 import com.brand.blockus.blocks.base.LargeFlowerPotBlock;
 import com.brand.blockus.registry.content.BlockusBlocks;
 import com.brand.blockus.registry.content.bundles.*;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -28,22 +30,24 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import java.util.Set;
 import java.util.function.Function;
 
 import static com.brand.blockus.registry.content.BlockusBlocks.*;
 
-public class BlockusBlockLootTableProvider extends FabricBlockLootSubProvider {
-    public final HolderLookup.Provider registriesFuture;
+public class BlockusBlockLootTableProvider extends BlockLootSubProvider {
+    public BlockusBlockLootTableProvider(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+    }
 
-    public BlockusBlockLootTableProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(output, registriesFuture);
-        this.registriesFuture = registriesFuture.join();
+    @Override
+    protected Iterable<Block> getKnownBlocks() {
+        return BuiltInRegistries.BLOCK.stream().filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(Blockus.MOD_ID) && block != FROZEN_MAGMA_BLOCK && block != WOODEN_FRAME).toList();
     }
 
     @Override
     public void generate() {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registriesFuture.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 
         for (BSSWBundle bundle : BSSWBundle.values()) {
             this.addBlockStairsandSlabDrops(bundle.block(), bundle.stairs(), bundle.slab());
@@ -480,7 +484,7 @@ public class BlockusBlockLootTableProvider extends FabricBlockLootSubProvider {
     }
 
     public LootTable.Builder glowstoneDrops(Block block) {
-        HolderLookup.RegistryLookup<Enchantment> impl = this.registriesFuture.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(Items.GLOWSTONE_DUST).apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F))).apply(ApplyBonusCount.addUniformBonusCount(impl.getOrThrow(Enchantments.FORTUNE))).apply(LimitCount.limitCount(IntRange.range(1, 4)))));
     }
 

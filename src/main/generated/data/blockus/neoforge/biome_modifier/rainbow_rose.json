@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_flower_forest",
+  "features": "blockus:rainbow_rose",
+  "step": "vegetal_decoration"
+}

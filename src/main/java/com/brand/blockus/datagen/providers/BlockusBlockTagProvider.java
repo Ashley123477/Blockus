@@ -1,40 +1,41 @@
 package com.brand.blockus.datagen.providers;
 
+import com.brand.blockus.Blockus;
 import com.brand.blockus.registry.content.BlockusBlocks;
 import com.brand.blockus.registry.content.bundles.*;
 import com.brand.blockus.registry.tag.BlockusBlockTags;
 import com.brand.blockus.utils.helper.BlockOrder;
 import com.brand.blockus.utils.helper.WoodMaps;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static com.brand.blockus.registry.content.BlockusBlocks.*;
 
-public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
+public class BlockusBlockTagProvider extends BlockTagsProvider {
 
-    public BlockusBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(output, registriesFuture);
+    public BlockusBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture, Blockus.MOD_ID);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        this.valueLookupBuilder(BlockusBlockTags.AMETHYST_BLOCKS)
+        this.tag(BlockusBlockTags.AMETHYST_BLOCKS)
             .add(bsswBundle(POLISHED_AMETHYST))
             .add(bsswBundle(AMETHYST_BRICKS))
             .add(CHISELED_AMETHYST)
             .add(AMETHYST_PILLAR)
             .add(AMETHYST_LAMP);
 
-        this.valueLookupBuilder(BlockusBlockTags.ANDESITE_BLOCKS)
+        this.tag(BlockusBlockTags.ANDESITE_BLOCKS)
             .add(bsswBundle(ANDESITE_BRICKS))
             .add(HERRINGBONE_ANDESITE_BRICKS)
             .add(CHISELED_ANDESITE_BRICKS)
@@ -43,16 +44,16 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(ANDESITE_CIRCULAR_PAVING);
 
         for (Block block : ASPHALT.all()) {
-            valueLookupBuilder(BlockusBlockTags.ASPHALT).add(block);
+            tag(BlockusBlockTags.ASPHALT).add(block);
         }
-        this.valueLookupBuilder(BlockusBlockTags.ASPHALT)
+        this.tag(BlockusBlockTags.ASPHALT)
             .add(RAINBOW_ASPHALT);
 
-        this.valueLookupBuilder(BlockusBlockTags.BARRIERS)
+        this.tag(BlockusBlockTags.BARRIERS)
             .add(CAUTION_BARRIER)
             .add(ROAD_BARRIER);
 
-        this.valueLookupBuilder(BlockusBlockTags.BASALT_BLOCKS)
+        this.tag(BlockusBlockTags.BASALT_BLOCKS)
             .add(bsswBundle(ROUGH_BASALT))
             .add(bsswBundle(POLISHED_BASALT_BRICKS))
             .add(CHISELED_POLISHED_BASALT)
@@ -61,18 +62,18 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(HERRINGBONE_POLISHED_BASALT_BRICKS)
             .add(POLISHED_BASALT_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.BEVELED_GLASS)
+        this.tag(BlockusBlockTags.BEVELED_GLASS)
             .add(BEVELED_GLASS)
             .add(RAINBOW_BEVELED_GLASS);
-        this.valueLookupBuilder(BlockusBlockTags.BEVELED_GLASS_PANES)
+        this.tag(BlockusBlockTags.BEVELED_GLASS_PANES)
             .add(BEVELED_GLASS_PANE)
             .add(RAINBOW_BEVELED_GLASS_PANE);
         for (DyeColor color : BlockOrder.COLOR) {
-            valueLookupBuilder(BlockusBlockTags.BEVELED_GLASS).add(STAINED_BEVELED_GLASS.colorMap().get(color));
-            valueLookupBuilder(BlockusBlockTags.BEVELED_GLASS_PANES).add(STAINED_BEVELED_GLASS_PANE.colorMap().get(color));
+            tag(BlockusBlockTags.BEVELED_GLASS).add(STAINED_BEVELED_GLASS.colorMap().get(color));
+            tag(BlockusBlockTags.BEVELED_GLASS_PANES).add(STAINED_BEVELED_GLASS_PANE.colorMap().get(color));
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.BLACKSTONE_BLOCKS)
+        this.tag(BlockusBlockTags.BLACKSTONE_BLOCKS)
             .add(bsswBundle(POLISHED_BLACKSTONE_TILES))
             .add(POLISHED_BLACKSTONE_PILLAR)
             .add(HERRINGBONE_POLISHED_BLACKSTONE_BRICKS)
@@ -84,11 +85,11 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(BLACKSTONE_TRAPDOOR)
             .add(STURDY_BLACKSTONE);
 
-        this.valueLookupBuilder(BlockusBlockTags.BLAZE_BRICKS)
+        this.tag(BlockusBlockTags.BLAZE_BRICKS)
             .add(bsswBundle(BLAZE_BRICKS))
             .add(BLAZE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.BLUESTONE)
+        this.tag(BlockusBlockTags.BLUESTONE)
             .add(bsswBundle(BLUESTONE))
             .add(BLUESTONE_PILLAR)
             .add(bsswBundle(BLUESTONE_BRICKS))
@@ -102,7 +103,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(CHISELED_BLUESTONE_BRICKS)
             .add(BLUESTONE_LINES);
 
-        this.valueLookupBuilder(BlockusBlockTags.BRICKS_BLOCKS)
+        this.tag(BlockusBlockTags.BRICKS_BLOCKS)
             .add(bsswBundle(LARGE_BRICKS))
             .add(HERRINGBONE_BRICKS)
             .add(bsswBundle(SOAKED_BRICKS))
@@ -112,27 +113,27 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(bsswBundle(CHARRED_BRICKS))
             .add(HERRINGBONE_CHARRED_BRICKS);
 
-        this.valueLookupBuilder(BlockusBlockTags.CHOCOLATE_BLOCKS)
+        this.tag(BlockusBlockTags.CHOCOLATE_BLOCKS)
             .add(bsswBundle(CHOCOLATE_BLOCK))
             .add(bsswBundle(CHOCOLATE_BRICKS))
             .add(bsswBundle(CHOCOLATE_SQUARES))
             .add(CHOCOLATE_TABLET);
 
         for (DyeColor color : BlockOrder.COLOR) {
-            valueLookupBuilder(BlockusBlockTags.COLORED_TILES).add(COLORED_TILES.colorMap().get(color));
+            tag(BlockusBlockTags.COLORED_TILES).add(COLORED_TILES.colorMap().get(color));
         }
         for (ColoredTilesBundle coloredTilesVariants : ColoredTilesBundle.values()) {
-            this.valueLookupBuilder(BlockusBlockTags.COLORED_TILES).add(coloredTilesVariants.block());
+            this.tag(BlockusBlockTags.COLORED_TILES).add(coloredTilesVariants.block());
         }
-        this.valueLookupBuilder(BlockusBlockTags.COLORED_TILES)
+        this.tag(BlockusBlockTags.COLORED_TILES)
             .add(RAINBOW_COLORED_TILES);
 
         for (ConcreteBundle concreteType : ConcreteBundle.values()) {
-            this.valueLookupBuilder(BlockusBlockTags.CONCRETE_BLOCKS)
+            this.tag(BlockusBlockTags.CONCRETE_BLOCKS)
                 .addAll(concreteType.all());
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.DEEPSLATE_BLOCKS)
+        this.tag(BlockusBlockTags.DEEPSLATE_BLOCKS)
             .add(bsswBundle(MOSSY_COBBLED_DEEPSLATE))
             .add(bsswBundle(COBBLED_DEEPSLATE_BRICKS))
             .add(bsswBundle(MOSSY_COBBLED_DEEPSLATE_BRICKS))
@@ -142,7 +143,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(DEEPSLATE_CIRCULAR_PAVING)
             .add(STURDY_DEEPSLATE);
 
-        this.valueLookupBuilder(BlockusBlockTags.DIORITE_BLOCKS)
+        this.tag(BlockusBlockTags.DIORITE_BLOCKS)
             .add(bsswBundle(DIORITE_BRICKS))
             .add(HERRINGBONE_DIORITE_BRICKS)
             .add(CHISELED_DIORITE_BRICKS)
@@ -150,7 +151,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(POLISHED_DIORITE_PILLAR)
             .add(DIORITE_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.DRIPSTONE_BLOCKS)
+        this.tag(BlockusBlockTags.DRIPSTONE_BLOCKS)
             .add(bsswBundle(POLISHED_DRIPSTONE))
             .add(bsswBundle(DRIPSTONE_BRICKS))
             .add(bsswBundle(MOSSY_DRIPSTONE_BRICKS))
@@ -158,7 +159,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(CHISELED_DRIPSTONE)
             .add(DRIPSTONE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.END_STONE_BLOCKS)
+        this.tag(BlockusBlockTags.END_STONE_BLOCKS)
             .add(CHISELED_END_STONE_BRICKS)
             .add(HERRINGBONE_END_STONE_BRICKS)
             .add(bsswBundle(POLISHED_END_STONE))
@@ -168,7 +169,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(PURPUR_DECORATED_END_STONE)
             .add(PHANTOM_PURPUR_DECORATED_END_STONE);
 
-        this.valueLookupBuilder(BlockusBlockTags.FOOD_CRATES)
+        this.tag(BlockusBlockTags.FOOD_CRATES)
             .add(SWEET_BERRIES_CRATE)
             .add(SALMON_CRATE)
             .add(PUFFERFISH_CRATE)
@@ -183,22 +184,22 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(GOLDEN_CARROT_CRATE)
             .add(GLOW_BERRIES_CRATE);
 
-        this.valueLookupBuilder(BlockusBlockTags.FRAMED_PAPER_BLOCKS)
+        this.tag(BlockusBlockTags.FRAMED_PAPER_BLOCKS)
             .add(FRAMED_PAPER_BLOCK)
             .add(PAPER_WALL)
             .add(PAPER_DOOR)
             .add(PAPER_TRAPDOOR);
 
         for (DyeColor color : BlockOrder.COLOR) {
-            valueLookupBuilder(BlockusBlockTags.GLAZED_TERRACOTTA_PILLARS).add(GLAZED_TERRACOTTA_PILLAR.colorMap().get(color));
+            tag(BlockusBlockTags.GLAZED_TERRACOTTA_PILLARS).add(GLAZED_TERRACOTTA_PILLAR.colorMap().get(color));
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.GATES)
+        this.tag(BlockusBlockTags.GATES)
             .add(GOLDEN_GATE)
             .add(IRON_GATE)
             .addAll(COPPER_GATE.getAll());
 
-        this.valueLookupBuilder(BlockusBlockTags.GRANITE_BLOCKS)
+        this.tag(BlockusBlockTags.GRANITE_BLOCKS)
             .add(bsswBundle(GRANITE_BRICKS))
             .add(HERRINGBONE_GRANITE_BRICKS)
             .add(CHISELED_GRANITE_BRICKS)
@@ -206,34 +207,34 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(POLISHED_GRANITE_PILLAR)
             .add(GRANITE_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.HONEYCOMB_BLOCKS).add(bsswBundle(HONEYCOMB_BRICKS));
-        this.valueLookupBuilder(BlockusBlockTags.ICE_BRICKS)
+        this.tag(BlockusBlockTags.HONEYCOMB_BLOCKS).add(bsswBundle(HONEYCOMB_BRICKS));
+        this.tag(BlockusBlockTags.ICE_BRICKS)
             .add(bsswBundle(PACKED_ICE_BRICKS))
             .add(CHISELED_PACKED_ICE)
             .add(PACKED_ICE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.LARGE_FLOWER_POTS).add(LARGE_FLOWER_POT);
+        this.tag(BlockusBlockTags.LARGE_FLOWER_POTS).add(LARGE_FLOWER_POT);
         for (PottedLargeBundle pottedLargeType : PottedLargeBundle.values()) {
-            this.valueLookupBuilder(BlockusBlockTags.LARGE_FLOWER_POTS)
+            this.tag(BlockusBlockTags.LARGE_FLOWER_POTS)
                 .add(pottedLargeType.block());
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.LANTERN_BLOCKS)
+        this.tag(BlockusBlockTags.LANTERN_BLOCKS)
             .add(LANTERN_BLOCK)
             .add(SOUL_LANTERN_BLOCK)
             .add(REDSTONE_LANTERN_BLOCK)
             .add(AMETHYST_LANTERN_BLOCK)
             .addAll(COPPER_LANTERN_BLOCK.getAll());
 
-        this.valueLookupBuilder(BlockusBlockTags.LAVA_BRICKS)
+        this.tag(BlockusBlockTags.LAVA_BRICKS)
             .add(bsswBundle(LAVA_BRICKS))
             .add(CHISELED_LAVA_BRICKS);
 
-        this.valueLookupBuilder(BlockusBlockTags.LAVA_POLISHED_BLACKSTONE_BRICKS)
+        this.tag(BlockusBlockTags.LAVA_POLISHED_BLACKSTONE_BRICKS)
             .add(bsswBundle(LAVA_POLISHED_BLACKSTONE_BRICKS))
             .add(CHISELED_LAVA_POLISHED_BLACKSTONE);
 
-        this.valueLookupBuilder(BlockusBlockTags.LIMESTONE)
+        this.tag(BlockusBlockTags.LIMESTONE)
             .add(bsswBundle(LIMESTONE))
             .add(bsswBundle(POLISHED_LIMESTONE))
             .add(bsswBundle(LIMESTONE_BRICKS))
@@ -247,7 +248,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LIMESTONE_LINES)
             .add(LIMESTONE_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.VIRIDITE)
+        this.tag(BlockusBlockTags.VIRIDITE)
             .add(bsswBundle(VIRIDITE))
             .add(bsswBundle(POLISHED_VIRIDITE))
             .add(bsswBundle(VIRIDITE_BRICKS))
@@ -261,12 +262,12 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(VIRIDITE_CIRCULAR_PAVING)
             .add(VIRIDITE_LINES);
 
-        this.valueLookupBuilder(BlockusBlockTags.MAGMA_BRICKS)
+        this.tag(BlockusBlockTags.MAGMA_BRICKS)
             .add(bsswBundle(MAGMA_BRICKS))
             .add(bsswBundle(SMALL_MAGMA_BRICKS))
             .add(CHISELED_MAGMA_BRICKS);
 
-        this.valueLookupBuilder(BlockusBlockTags.MARBLE)
+        this.tag(BlockusBlockTags.MARBLE)
             .add(bsswBundle(MARBLE))
             .add(bsswBundle(POLISHED_MARBLE))
             .add(bsswBundle(MARBLE_BRICKS))
@@ -281,12 +282,12 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(MARBLE_CIRCULAR_PAVING);
 
         for (DyeColor color : BlockOrder.COLOR) {
-            valueLookupBuilder(BlockusBlockTags.NEON).add(NEON_BLOCK.colorMap().get(color));
+            tag(BlockusBlockTags.NEON).add(NEON_BLOCK.colorMap().get(color));
         }
-        this.valueLookupBuilder(BlockusBlockTags.NEON)
+        this.tag(BlockusBlockTags.NEON)
             .add(RAINBOW_NEON);
 
-        this.valueLookupBuilder(BlockusBlockTags.NETHER_BRICKS)
+        this.tag(BlockusBlockTags.NETHER_BRICKS)
             .add(bsswBundle(POLISHED_NETHER_BRICKS))
             .add(bsswBundle(POLISHED_RED_NETHER_BRICKS))
             .add(HERRINGBONE_NETHER_BRICKS)
@@ -302,12 +303,12 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(HERRINGBONE_TEAL_NETHER_BRICKS)
             .add(TEAL_NETHER_BRICK_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.NETHERRACK_BLOCKS)
+        this.tag(BlockusBlockTags.NETHERRACK_BLOCKS)
             .add(bsswBundle(POLISHED_NETHERRACK))
             .add(bsswBundle(NETHERRACK_BRICKS))
             .add(NETHERRACK_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.OBSIDIAN)
+        this.tag(BlockusBlockTags.OBSIDIAN)
             .add(bsswBundle(OBSIDIAN_BRICKS))
             .add(CRACKED_OBSIDIAN_BRICKS)
             .add(bsswBundle(SMALL_OBSIDIAN_BRICKS))
@@ -319,7 +320,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LEGACY_GLOWING_OBSIDIAN)
             .addTag(BlockusBlockTags.CRYING_OBSIDIAN);
 
-        this.valueLookupBuilder(BlockusBlockTags.CRYING_OBSIDIAN)
+        this.tag(BlockusBlockTags.CRYING_OBSIDIAN)
             .add(bsswBundle(CRYING_OBSIDIAN_BRICKS))
             .add(CRACKED_CRYING_OBSIDIAN_BRICKS)
             .add(bsswBundle(SMALL_CRYING_OBSIDIAN_BRICKS))
@@ -329,22 +330,22 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(CRYING_OBSIDIAN_TRAPDOOR)
             .add(LEGACY_CRYING_OBSIDIAN);
 
-        this.valueLookupBuilder(BlockusBlockTags.ALL_PATTERNED_WOOLS)
+        this.tag(BlockusBlockTags.ALL_PATTERNED_WOOLS)
             .addTag(BlockusBlockTags.PATTERNED_WOOL);
 
         for (WoolBundle woolBundle : WoolBundle.values()) {
             for (var variants : woolBundle.colorMap().values()) {
-                this.valueLookupBuilder(BlockusBlockTags.PATTERNED_WOOL)
+                this.tag(BlockusBlockTags.PATTERNED_WOOL)
                     .add(variants.block());
-                this.valueLookupBuilder(BlockusBlockTags.PATTERNED_CARPETS)
+                this.tag(BlockusBlockTags.PATTERNED_CARPETS)
                     .add(variants.carpet());
-                this.valueLookupBuilder(BlockusBlockTags.ALL_PATTERNED_WOOLS)
+                this.tag(BlockusBlockTags.ALL_PATTERNED_WOOLS)
                     .add(variants.stairs())
                     .add(variants.slab());
             }
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.PHANTOM_PURPUR_BLOCKS)
+        this.tag(BlockusBlockTags.PHANTOM_PURPUR_BLOCKS)
             .add(bsswBundle(PHANTOM_PURPUR_BLOCK))
             .add(PHANTOM_PURPUR_PILLAR)
             .add(bsswBundle(PHANTOM_PURPUR_BRICKS))
@@ -354,11 +355,11 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(CHISELED_PHANTOM_PURPUR)
             .add(PHANTOM_PURPUR_LINES);
 
-        this.valueLookupBuilder(BlockusBlockTags.PLATINGS)
+        this.tag(BlockusBlockTags.PLATINGS)
             .add(bsswBundle(IRON_PLATING))
             .add(bsswBundle(GOLD_PLATING));
 
-        this.valueLookupBuilder(BlockusBlockTags.PRISMARINE_BLOCKS)
+        this.tag(BlockusBlockTags.PRISMARINE_BLOCKS)
             .add(PRISMARINE_CIRCULAR_PAVING)
             .add(CHISELED_DARK_PRISMARINE)
             .add(DARK_PRISMARINE_PILLAR)
@@ -366,7 +367,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(PRISMARINE_PILLAR)
             .add(bsswBundle(PRISMARINE_TILES));
 
-        this.valueLookupBuilder(BlockusBlockTags.PURPUR_BLOCKS)
+        this.tag(BlockusBlockTags.PURPUR_BLOCKS)
             .add(bsswBundle(PURPUR_BRICKS))
             .add(bsswBundle(POLISHED_PURPUR))
             .add(bsswBundle(PURPUR_SQUARES))
@@ -375,15 +376,15 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(PURPUR_LINES)
             .addTag(BlockusBlockTags.PHANTOM_PURPUR_BLOCKS);
 
-        this.valueLookupBuilder(BlockusBlockTags.QUARTZ_BLOCKS)
+        this.tag(BlockusBlockTags.QUARTZ_BLOCKS)
             .add(bsswBundle(QUARTZ_TILES))
             .add(QUARTZ_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.RAINBOW_BLOCKS)
+        this.tag(BlockusBlockTags.RAINBOW_BLOCKS)
             .add(RAINBOW_BLOCK)
             .add(bsswBundle(RAINBOW_BRICKS));
 
-        this.valueLookupBuilder(BlockusBlockTags.RED_SANDSTONE)
+        this.tag(BlockusBlockTags.RED_SANDSTONE)
             .add(bsswBundle(ROUGH_RED_SANDSTONE))
             .add(bsswBundle(RED_SANDSTONE_BRICKS))
             .add(bsswBundle(SMALL_RED_SANDSTONE_BRICKS))
@@ -391,12 +392,12 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LAPIS_DECORATED_RED_SANDSTONE)
             .add(RED_SANDSTONE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.RESIN_BLOCKS)
+        this.tag(BlockusBlockTags.RESIN_BLOCKS)
             .add(bsswBundle(LARGE_RESIN_BRICKS))
             .add(HERRINGBONE_RESIN_BRICKS)
             .add(RESIN_BRICK_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.SANDSTONE)
+        this.tag(BlockusBlockTags.SANDSTONE)
             .add(bsswBundle(ROUGH_SANDSTONE))
             .add(bsswBundle(SANDSTONE_BRICKS))
             .add(bsswBundle(SMALL_SANDSTONE_BRICKS))
@@ -404,26 +405,26 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LAPIS_DECORATED_SANDSTONE)
             .add(SANDSTONE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.SCULK_BLOCKS)
+        this.tag(BlockusBlockTags.SCULK_BLOCKS)
             .add(bsswBundle(POLISHED_SCULK))
             .add(bsswBundle(SCULK_BRICKS))
             .add(CHISELED_SCULK_BRICKS)
             .add(SCULK_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.SHINGLES)
+        this.tag(BlockusBlockTags.SHINGLES)
             .add(bsswBundle(SHINGLES));
 
         for (DyeColor color : BlockOrder.COLOR) {
             for (Block block : STAINED_SHINGLES.colorMap().get(color).all()) {
-                valueLookupBuilder(BlockusBlockTags.SHINGLES).add(block);
+                tag(BlockusBlockTags.SHINGLES).add(block);
             }
         }
 
         for (Block block : WOODEN_POST.all()) {
-            valueLookupBuilder(BlockusBlockTags.WOODEN_POSTS).add(block);
+            tag(BlockusBlockTags.WOODEN_POSTS).add(block);
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.HEDGES)
+        this.tag(BlockusBlockTags.HEDGES)
             .add(OAK_HEDGE)
             .add(SPRUCE_HEDGE)
             .add(BIRCH_HEDGE)
@@ -441,12 +442,12 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(MOSS_HEDGE)
             .add(PALE_MOSS_HEDGE);
 
-        this.valueLookupBuilder(BlockusBlockTags.SNOW_BRICKS)
+        this.tag(BlockusBlockTags.SNOW_BRICKS)
             .add(bsswBundle(SNOW_BRICKS))
             .add(CHISELED_SNOW_BRICKS)
             .add(SNOW_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.SOUL_SANDSTONE)
+        this.tag(BlockusBlockTags.SOUL_SANDSTONE)
             .add(bsswBundle(SOUL_SANDSTONE))
             .add(bsswBundle(ROUGH_SOUL_SANDSTONE))
             .add(bsswBundle(SMOOTH_SOUL_SANDSTONE))
@@ -459,17 +460,17 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LAPIS_DECORATED_SOUL_SANDSTONE)
             .add(SOUL_SANDSTONE_PILLAR);
 
-        this.valueLookupBuilder(BlockusBlockTags.SOUL_SOILS)
+        this.tag(BlockusBlockTags.SOUL_SOILS)
             .add(Blocks.SOUL_SAND)
             .add(Blocks.SOUL_SOIL);
 
         for (DyeColor color : BlockOrder.COLOR) {
             for (Block block : STAINED_STONE_BRICKS.colorMap().get(color).all()) {
-                valueLookupBuilder(BlockusBlockTags.STAINED_STONE_BRICKS).add(block);
+                tag(BlockusBlockTags.STAINED_STONE_BRICKS).add(block);
             }
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.STONE_BLOCKS)
+        this.tag(BlockusBlockTags.STONE_BLOCKS)
             .add(bsswBundle(COBBLESTONE_BRICKS))
             .add(bsswBundle(MOSSY_COBBLESTONE_BRICKS))
             .add(CHISELED_STONE)
@@ -482,16 +483,16 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(STONE_TRAPDOOR)
             .add(STURDY_STONE);
 
-        this.valueLookupBuilder(BlockusBlockTags.THATCH).add(bsswBundle(THATCH));
+        this.tag(BlockusBlockTags.THATCH).add(bsswBundle(THATCH));
 
         for (var wood : WoodMaps.values()) {
             var variants = TIMBER_FRAME.woodMap().get(wood);
-            this.valueLookupBuilder(BlockusBlockTags.TIMBER_FRAMES).add(variants.block()).add(variants.diagonal()).add(variants.cross());
-            this.valueLookupBuilder(BlockusBlockTags.WOODEN_LATTICES).add(variants.lattice());
-            this.valueLookupBuilder(BlockusBlockTags.WOODEN_GRATES).add(variants.grate());
+            this.tag(BlockusBlockTags.TIMBER_FRAMES).add(variants.block()).add(variants.diagonal()).add(variants.cross());
+            this.tag(BlockusBlockTags.WOODEN_LATTICES).add(variants.lattice());
+            this.tag(BlockusBlockTags.WOODEN_GRATES).add(variants.grate());
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.TUFF_BLOCKS)
+        this.tag(BlockusBlockTags.TUFF_BLOCKS)
             .add(bsswBundle(MOSSY_TUFF_BRICKS))
             .add(bsswBundle(TUFF_TILES))
             .add(CRACKED_TUFF_BRICKS)
@@ -500,25 +501,25 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(TUFF_PILLAR)
             .add(TUFF_CIRCULAR_PAVING);
 
-        this.valueLookupBuilder(BlockusBlockTags.WARPED_NETHER_GRASS)
+        this.tag(BlockusBlockTags.WARPED_NETHER_GRASS)
             .add(Blocks.NETHER_SPROUTS)
             .add(Blocks.WARPED_ROOTS);
 
-        this.valueLookupBuilder(BlockusBlockTags.WATER_BRICKS)
+        this.tag(BlockusBlockTags.WATER_BRICKS)
             .add(bsswBundle(WATER_BRICKS))
             .add(CHISELED_WATER_BRICKS);
 
-        this.valueLookupBuilder(BlockusBlockTags.WHITE_OAK_LOGS)
+        this.tag(BlockusBlockTags.WHITE_OAK_LOGS)
             .add(WHITE_OAK_LOG)
             .add(WHITE_OAK_WOOD)
             .add(STRIPPED_WHITE_OAK_LOG)
             .add(STRIPPED_WHITE_OAK_WOOD)
             .add(SMALL_LOGS.get(WoodMaps.WHITE_OAK.getId()));
 
-        WOODEN_MOSAIC.forEach(block -> this.valueLookupBuilder(BlockusBlockTags.ALL_WOODEN_MOSAICS).add(block.all()));
-        MOSSY_PLANKS.forEach(block -> this.valueLookupBuilder(BlockusBlockTags.ALL_MOSSY_PLANKS).add(block.all()));
+        WOODEN_MOSAIC.forEach(block -> this.tag(BlockusBlockTags.ALL_WOODEN_MOSAICS).add(block.all()));
+        MOSSY_PLANKS.forEach(block -> this.tag(BlockusBlockTags.ALL_MOSSY_PLANKS).add(block.all()));
 
-        this.valueLookupBuilder(BlockusBlockTags.ALL_WOODEN_MOSAICS)
+        this.tag(BlockusBlockTags.ALL_WOODEN_MOSAICS)
             .add(Blocks.BAMBOO_MOSAIC)
             .add(Blocks.BAMBOO_MOSAIC_STAIRS)
             .add(Blocks.BAMBOO_MOSAIC_SLAB);
@@ -526,16 +527,16 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
         for (CopperBSSWBundle bundle : CopperBSSWBundle.values()) {
             for (Block block : bundle.all()) {
                 if (block.toString().contains("tuff")) {
-                    this.valueLookupBuilder(BlockusBlockTags.TUFF_BLOCKS)
+                    this.tag(BlockusBlockTags.TUFF_BLOCKS)
                         .add(block);
                 } else {
-                    this.valueLookupBuilder(BlockusBlockTags.COPPER_BLOCKS)
+                    this.tag(BlockusBlockTags.COPPER_BLOCKS)
                         .add(block);
                 }
             }
         }
 
-        this.valueLookupBuilder(BlockusBlockTags.NETHER_PORTAL_FRAME_BLOCKS)
+        this.tag(BlockusBlockTags.NETHER_PORTAL_FRAME_BLOCKS)
             .add(Blocks.OBSIDIAN)
             .add(OBSIDIAN_BRICKS.block())
             .add(CRACKED_OBSIDIAN_BRICKS)
@@ -546,14 +547,14 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LEGACY_GLOWING_OBSIDIAN);
 
         // Conventional Block Tags
-        this.valueLookupBuilder(ConventionalBlockTags.GLASS_BLOCKS).addTag(BlockusBlockTags.BEVELED_GLASS);
-        this.valueLookupBuilder(ConventionalBlockTags.GLASS_BLOCKS_COLORLESS).add(BEVELED_GLASS);
-        this.valueLookupBuilder(ConventionalBlockTags.GLASS_PANES).addTag(BlockusBlockTags.BEVELED_GLASS_PANES);
-        this.valueLookupBuilder(ConventionalBlockTags.GLASS_PANES_COLORLESS).add(BEVELED_GLASS_PANE);
-        this.valueLookupBuilder(ConventionalBlockTags.SMALL_FLOWERS).add(RAINBOW_ROSE);
+        this.tag(Tags.Blocks.GLASS_BLOCKS).addTag(BlockusBlockTags.BEVELED_GLASS);
+        this.tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(BEVELED_GLASS);
+        this.tag(Tags.Blocks.GLASS_PANES).addTag(BlockusBlockTags.BEVELED_GLASS_PANES);
+        this.tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(BEVELED_GLASS_PANE);
+        this.tag(Tags.Blocks.FLOWERS_SMALL).add(RAINBOW_ROSE);
 
         // Mining Block Tags
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .add(NETHERITE_STAIRS)
             .add(NETHERITE_SLAB)
             .add(CHARCOAL_BLOCK)
@@ -640,10 +641,10 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .addTag(BlockTags.STONE_PRESSURE_PLATES)
             .add(OBSIDIAN_PRESSURE_PLATE);
 
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .remove(SNOW_BRICKS.wall());
 
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_AXE)
+        this.tag(BlockTags.MINEABLE_WITH_AXE)
             .add(LEGACY_PLANKS)
             .add(SOUL_O_LANTERN)
             .add(COPPER_JACK_O_LANTERN)
@@ -658,7 +659,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .addTag(BlockusBlockTags.ALL_MOSSY_PLANKS)
             .addTag(BlockusBlockTags.WOODEN_POSTS);
 
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE)
+        this.tag(BlockTags.MINEABLE_WITH_HOE)
             .add(ROTTEN_FLESH_BLOCK)
             .add(CHORUS_BLOCK)
             .add(LEGACY_SPONGE)
@@ -667,7 +668,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .addTag(BlockusBlockTags.THATCH)
             .addTag(BlockusBlockTags.HEDGES);
 
-        this.valueLookupBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
+        this.tag(BlockTags.MINEABLE_WITH_SHOVEL)
             .add(PATH)
             .add(SNOW_PATH)
             .add(SUGAR_BLOCK)
@@ -677,110 +678,110 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(LEGACY_GRAVEL)
             .addTag(BlockusBlockTags.SNOW_BRICKS);
 
-        this.valueLookupBuilder(BlockTags.SWORD_EFFICIENT)
+        this.tag(BlockTags.SWORD_EFFICIENT)
             .add(SOUL_O_LANTERN)
             .add(COPPER_JACK_O_LANTERN)
             .add(REDSTONE_O_LANTERN)
             .add(CHORUS_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.NEEDS_DIAMOND_TOOL)
+        this.tag(BlockTags.NEEDS_DIAMOND_TOOL)
             .addTag(BlockusBlockTags.OBSIDIAN)
             .add(NETHERITE_STAIRS)
             .add(NETHERITE_SLAB)
             .add(bsswBundle(NETHERITE_BRICKS));
 
-        this.valueLookupBuilder(BlockTags.NEEDS_IRON_TOOL)
+        this.tag(BlockTags.NEEDS_IRON_TOOL)
             .add(bsswBundle(GOLD_BRICKS))
             .add(bsswBundle(DIAMOND_BRICKS))
             .add(bsswBundle(EMERALD_BRICKS))
             .add(NETHER_STAR_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.NEEDS_STONE_TOOL)
+        this.tag(BlockTags.NEEDS_STONE_TOOL)
             .add(ENDER_BLOCK)
             .add(bsswBundle(IRON_BRICKS))
             .add(bsswBundle(LAPIS_BRICKS));
 
         // Vanilla Block Tags
-        this.valueLookupBuilder(BlockTags.OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.OAK.getId()));
-        this.valueLookupBuilder(BlockTags.SPRUCE_LOGS).add(SMALL_LOGS.get(WoodMaps.SPRUCE.getId()));
-        this.valueLookupBuilder(BlockTags.BIRCH_LOGS).add(SMALL_LOGS.get(WoodMaps.BIRCH.getId()));
-        this.valueLookupBuilder(BlockTags.JUNGLE_LOGS).add(SMALL_LOGS.get(WoodMaps.JUNGLE.getId()));
-        this.valueLookupBuilder(BlockTags.ACACIA_LOGS).add(SMALL_LOGS.get(WoodMaps.ACACIA.getId()));
-        this.valueLookupBuilder(BlockTags.DARK_OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.DARK_OAK.getId()));
-        this.valueLookupBuilder(BlockTags.MANGROVE_LOGS).add(SMALL_LOGS.get(WoodMaps.MANGROVE.getId()));
-        this.valueLookupBuilder(BlockTags.CHERRY_LOGS).add(SMALL_LOGS.get(WoodMaps.CHERRY.getId()));
-        this.valueLookupBuilder(BlockTags.PALE_OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.PALE_OAK.getId()));
-        this.valueLookupBuilder(BlockTags.CRIMSON_STEMS).add(SMALL_LOGS.get(WoodMaps.CRIMSON.getId()));
-        this.valueLookupBuilder(BlockTags.WARPED_STEMS).add(SMALL_LOGS.get(WoodMaps.WARPED.getId()));
-        this.valueLookupBuilder(BlockTags.LOGS_THAT_BURN)
+        this.tag(BlockTags.OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.OAK.getId()));
+        this.tag(BlockTags.SPRUCE_LOGS).add(SMALL_LOGS.get(WoodMaps.SPRUCE.getId()));
+        this.tag(BlockTags.BIRCH_LOGS).add(SMALL_LOGS.get(WoodMaps.BIRCH.getId()));
+        this.tag(BlockTags.JUNGLE_LOGS).add(SMALL_LOGS.get(WoodMaps.JUNGLE.getId()));
+        this.tag(BlockTags.ACACIA_LOGS).add(SMALL_LOGS.get(WoodMaps.ACACIA.getId()));
+        this.tag(BlockTags.DARK_OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.DARK_OAK.getId()));
+        this.tag(BlockTags.MANGROVE_LOGS).add(SMALL_LOGS.get(WoodMaps.MANGROVE.getId()));
+        this.tag(BlockTags.CHERRY_LOGS).add(SMALL_LOGS.get(WoodMaps.CHERRY.getId()));
+        this.tag(BlockTags.PALE_OAK_LOGS).add(SMALL_LOGS.get(WoodMaps.PALE_OAK.getId()));
+        this.tag(BlockTags.CRIMSON_STEMS).add(SMALL_LOGS.get(WoodMaps.CRIMSON.getId()));
+        this.tag(BlockTags.WARPED_STEMS).add(SMALL_LOGS.get(WoodMaps.WARPED.getId()));
+        this.tag(BlockTags.LOGS_THAT_BURN)
             .addTag(BlockusBlockTags.WHITE_OAK_LOGS)
             .add(LEGACY_LOG);
-        this.valueLookupBuilder(BlockTags.OVERWORLD_NATURAL_LOGS).add(WHITE_OAK_LOG);
-        this.valueLookupBuilder(BlockTags.LEAVES)
+        this.tag(BlockTags.OVERWORLD_NATURAL_LOGS).add(WHITE_OAK_LOG);
+        this.tag(BlockTags.LEAVES)
             .add(WHITE_OAK_LEAVES)
             .add(LEGACY_LEAVES);
 
 
         for (WoodBundle woodBundle : WoodBundle.values()) {
-            this.valueLookupBuilder(BlockTags.PLANKS).add(woodBundle.planks());
-            this.valueLookupBuilder(BlockTags.WOODEN_STAIRS).add(woodBundle.stairs());
-            this.valueLookupBuilder(BlockTags.WOODEN_SLABS).add(woodBundle.slab());
-            this.valueLookupBuilder(BlockTags.WOODEN_FENCES).add(woodBundle.fence());
-            this.valueLookupBuilder(BlockTags.FENCE_GATES).add(woodBundle.fenceGate());
-            this.valueLookupBuilder(BlockTags.WOODEN_DOORS).add(woodBundle.door());
-            this.valueLookupBuilder(BlockTags.WOODEN_TRAPDOORS).add(woodBundle.trapdoor());
-            this.valueLookupBuilder(BlockTags.WOODEN_PRESSURE_PLATES).add(woodBundle.pressurePlate());
-            this.valueLookupBuilder(BlockTags.WOODEN_BUTTONS).add(woodBundle.button());
-            this.valueLookupBuilder(BlockTags.WOODEN_SHELVES).add(woodBundle.shelf());
-            this.valueLookupBuilder(BlockTags.STANDING_SIGNS).add(woodBundle.standingSign());
-            this.valueLookupBuilder(BlockTags.WALL_SIGNS).add(woodBundle.wallSign());
-            this.valueLookupBuilder(BlockTags.CEILING_HANGING_SIGNS).add(woodBundle.ceilingHangingSign());
-            this.valueLookupBuilder(BlockTags.WALL_HANGING_SIGNS).add(woodBundle.wallHangingSign());
+            this.tag(BlockTags.PLANKS).add(woodBundle.planks());
+            this.tag(BlockTags.WOODEN_STAIRS).add(woodBundle.stairs());
+            this.tag(BlockTags.WOODEN_SLABS).add(woodBundle.slab());
+            this.tag(BlockTags.WOODEN_FENCES).add(woodBundle.fence());
+            this.tag(BlockTags.FENCE_GATES).add(woodBundle.fenceGate());
+            this.tag(BlockTags.WOODEN_DOORS).add(woodBundle.door());
+            this.tag(BlockTags.WOODEN_TRAPDOORS).add(woodBundle.trapdoor());
+            this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(woodBundle.pressurePlate());
+            this.tag(BlockTags.WOODEN_BUTTONS).add(woodBundle.button());
+            this.tag(BlockTags.WOODEN_SHELVES).add(woodBundle.shelf());
+            this.tag(BlockTags.STANDING_SIGNS).add(woodBundle.standingSign());
+            this.tag(BlockTags.WALL_SIGNS).add(woodBundle.wallSign());
+            this.tag(BlockTags.CEILING_HANGING_SIGNS).add(woodBundle.ceilingHangingSign());
+            this.tag(BlockTags.WALL_HANGING_SIGNS).add(woodBundle.wallHangingSign());
         }
 
-        this.valueLookupBuilder(BlockTags.PLANKS).add(LEGACY_PLANKS);
-        HERRINGBONE_PLANKS.forEach(block -> this.valueLookupBuilder(BlockTags.PLANKS).add(block));
+        this.tag(BlockTags.PLANKS).add(LEGACY_PLANKS);
+        HERRINGBONE_PLANKS.forEach(block -> this.tag(BlockTags.PLANKS).add(block));
 
         for (BSSWBundle bundle : BSSWBundle.values()) {
-            this.valueLookupBuilder(BlockTags.STAIRS).add(bundle.stairs());
-            this.valueLookupBuilder(BlockTags.SLABS).add(bundle.slab());
+            this.tag(BlockTags.STAIRS).add(bundle.stairs());
+            this.tag(BlockTags.SLABS).add(bundle.slab());
             if (bundle.wall() != null) {
-                this.valueLookupBuilder(BlockTags.WALLS).add(bundle.wall());
+                this.tag(BlockTags.WALLS).add(bundle.wall());
             }
         }
 
         for (ConcreteBundle bundle : ConcreteBundle.values()) {
             for (var variants : bundle.colorMap().values()) {
-                this.valueLookupBuilder(BlockTags.STAIRS).add(variants.stairs());
-                this.valueLookupBuilder(BlockTags.SLABS).add(variants.slab());
-                this.valueLookupBuilder(BlockTags.WALLS).add(variants.wall());
+                this.tag(BlockTags.STAIRS).add(variants.stairs());
+                this.tag(BlockTags.SLABS).add(variants.slab());
+                this.tag(BlockTags.WALLS).add(variants.wall());
             }
         }
 
         for (AsphaltBundle.AsphaltVariants variants : BlockusBlocks.ASPHALT.colorMap().values()) {
-            this.valueLookupBuilder(BlockTags.STAIRS).add(variants.stairs());
-            this.valueLookupBuilder(BlockTags.SLABS).add(variants.slab());
+            this.tag(BlockTags.STAIRS).add(variants.stairs());
+            this.tag(BlockTags.SLABS).add(variants.slab());
         }
 
         for (CopperBSSWBundle bundle : CopperBSSWBundle.values()) {
-            this.valueLookupBuilder(BlockTags.STAIRS).addAll(bundle.allStairs());
-            this.valueLookupBuilder(BlockTags.SLABS).addAll(bundle.allSlabs());
-            this.valueLookupBuilder(BlockTags.WALLS).addAll(bundle.allWalls());
+            this.tag(BlockTags.STAIRS).addAll(bundle.allStairs());
+            this.tag(BlockTags.SLABS).addAll(bundle.allSlabs());
+            this.tag(BlockTags.WALLS).addAll(bundle.allWalls());
         }
 
-        this.valueLookupBuilder(BlockTags.STAIRS)
+        this.tag(BlockTags.STAIRS)
             .add(NETHERITE_STAIRS)
             .add(SMOOTH_STONE_STAIRS);
 
-        this.valueLookupBuilder(BlockTags.SLABS)
+        this.tag(BlockTags.SLABS)
             .add(CUT_SOUL_SANDSTONE_SLAB)
             .add(NETHERITE_SLAB);
 
-        this.valueLookupBuilder(BlockTags.WALLS)
+        this.tag(BlockTags.WALLS)
             .addTag(BlockusBlockTags.BARRIERS);
 
-        this.valueLookupBuilder(BlockTags.PRESSURE_PLATES).add(OBSIDIAN_PRESSURE_PLATE);
-        this.valueLookupBuilder(BlockTags.STONE_PRESSURE_PLATES)
+        this.tag(BlockTags.PRESSURE_PLATES).add(OBSIDIAN_PRESSURE_PLATE);
+        this.tag(BlockTags.STONE_PRESSURE_PLATES)
             .add(POLISHED_ANDESITE_PRESSURE_PLATE)
             .add(POLISHED_DIORITE_PRESSURE_PLATE)
             .add(POLISHED_GRANITE_PRESSURE_PLATE)
@@ -795,7 +796,7 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(POLISHED_TUFF_PRESSURE_PLATE)
             .add(POLISHED_SCULK_PRESSURE_PLATE);
 
-        this.valueLookupBuilder(BlockTags.STONE_BUTTONS)
+        this.tag(BlockTags.STONE_BUTTONS)
             .add(POLISHED_ANDESITE_BUTTON)
             .add(POLISHED_DIORITE_BUTTON)
             .add(POLISHED_GRANITE_BUTTON)
@@ -810,94 +811,94 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(POLISHED_TUFF_BUTTON)
             .add(POLISHED_SCULK_BUTTON);
 
-        this.valueLookupBuilder(BlockTags.DOORS)
+        this.tag(BlockTags.DOORS)
             .add(OBSIDIAN_DOOR)
             .add(CRYING_OBSIDIAN_DOOR)
             .add(STONE_DOOR)
             .add(BLACKSTONE_DOOR)
             .addTag(BlockusBlockTags.GATES);
-        this.valueLookupBuilder(BlockTags.WOODEN_DOORS).add(PAPER_DOOR);
+        this.tag(BlockTags.WOODEN_DOORS).add(PAPER_DOOR);
 
 
-        this.valueLookupBuilder(BlockTags.TRAPDOORS)
+        this.tag(BlockTags.TRAPDOORS)
             .add(OBSIDIAN_TRAPDOOR)
             .add(CRYING_OBSIDIAN_TRAPDOOR)
             .add(STONE_TRAPDOOR)
             .add(BLACKSTONE_TRAPDOOR);
-        this.valueLookupBuilder(BlockTags.WOODEN_TRAPDOORS).add(PAPER_TRAPDOOR);
+        this.tag(BlockTags.WOODEN_TRAPDOORS).add(PAPER_TRAPDOOR);
 
-        this.valueLookupBuilder(BlockTags.SAPLINGS).add(WHITE_OAK_SAPLING);
-        this.valueLookupBuilder(BlockTags.FLOWERS).add(FLOWERING_AZALEA_HEDGE);
-        this.valueLookupBuilder(BlockTags.SMALL_FLOWERS)
+        this.tag(BlockTags.SAPLINGS).add(WHITE_OAK_SAPLING);
+        this.tag(BlockTags.FLOWERS).add(FLOWERING_AZALEA_HEDGE);
+        this.tag(BlockTags.SMALL_FLOWERS)
             .add(RAINBOW_ROSE)
             .add(LEGACY_ROSE)
             .add(LEGACY_BLUE_ROSE);
 
-        this.valueLookupBuilder(BlockTags.DIRT)
+        this.tag(BlockTags.DIRT)
             .add(LEGACY_GRASS_BLOCK)
             .add(LEGACY_FIRST_GRASS_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.WOOL).addTag(BlockusBlockTags.ALL_PATTERNED_WOOLS);
-        this.valueLookupBuilder(BlockTags.WOOL_CARPETS).addTag(BlockusBlockTags.PATTERNED_CARPETS);
-        this.valueLookupBuilder(BlockTags.TERRACOTTA).addTag(BlockusBlockTags.SHINGLES);
-        this.valueLookupBuilder(BlockTags.BARS).add(GOLDEN_BARS);
-        this.valueLookupBuilder(BlockTags.CHAINS).add(GOLDEN_CHAIN);
-        this.valueLookupBuilder(BlockTags.LANTERNS)
+        this.tag(BlockTags.WOOL).addTag(BlockusBlockTags.ALL_PATTERNED_WOOLS);
+        this.tag(BlockTags.WOOL_CARPETS).addTag(BlockusBlockTags.PATTERNED_CARPETS);
+        this.tag(BlockTags.TERRACOTTA).addTag(BlockusBlockTags.SHINGLES);
+        this.tag(BlockTags.BARS).add(GOLDEN_BARS);
+        this.tag(BlockTags.CHAINS).add(GOLDEN_CHAIN);
+        this.tag(BlockTags.LANTERNS)
             .add(REDSTONE_LANTERN)
             .add(AMETHYST_LANTERN);
 
-        this.valueLookupBuilder(BlockTags.STONE_ORE_REPLACEABLES)
+        this.tag(BlockTags.STONE_ORE_REPLACEABLES)
             .add(LIMESTONE.block())
             .add(MARBLE.block());
 
-        this.valueLookupBuilder(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+        this.tag(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
             .add(BLUESTONE.block())
             .add(VIRIDITE.block());
 
-        this.valueLookupBuilder(BlockTags.BASE_STONE_OVERWORLD)
+        this.tag(BlockTags.BASE_STONE_OVERWORLD)
             .add(LIMESTONE.block())
             .add(MARBLE.block())
             .add(BLUESTONE.block())
             .add(VIRIDITE.block());
 
-        this.valueLookupBuilder(BlockTags.IMPERMEABLE)
+        this.tag(BlockTags.IMPERMEABLE)
             .addTag(BlockusBlockTags.BEVELED_GLASS)
             .addTag(BlockusBlockTags.NEON);
 
-        this.valueLookupBuilder(BlockTags.DRAGON_IMMUNE)
+        this.tag(BlockTags.DRAGON_IMMUNE)
             .addTag(BlockusBlockTags.OBSIDIAN)
             .add(NETHER_STAR_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.INFINIBURN_OVERWORLD)
+        this.tag(BlockTags.INFINIBURN_OVERWORLD)
             .addTag(BlockusBlockTags.NETHERRACK_BLOCKS)
             .addTag(BlockusBlockTags.MAGMA_BRICKS)
             .add(CHARCOAL_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.VIBRATION_RESONATORS).addTag(BlockusBlockTags.AMETHYST_BLOCKS);
-        this.valueLookupBuilder(BlockTags.CRYSTAL_SOUND_BLOCKS).addTag(BlockusBlockTags.AMETHYST_BLOCKS);
+        this.tag(BlockTags.VIBRATION_RESONATORS).addTag(BlockusBlockTags.AMETHYST_BLOCKS);
+        this.tag(BlockTags.CRYSTAL_SOUND_BLOCKS).addTag(BlockusBlockTags.AMETHYST_BLOCKS);
 
-        this.valueLookupBuilder(BlockTags.SOUL_FIRE_BASE_BLOCKS)
+        this.tag(BlockTags.SOUL_FIRE_BASE_BLOCKS)
             .addTag(BlockusBlockTags.SOUL_SANDSTONE)
             .addTag(BlockusBlockTags.PHANTOM_PURPUR_BLOCKS);
 
-        this.valueLookupBuilder(BlockTags.SOUL_SPEED_BLOCKS)
+        this.tag(BlockTags.SOUL_SPEED_BLOCKS)
             .addTag(BlockusBlockTags.SOUL_SANDSTONE)
             .add(SOUL_SANDSTONE.wall())
             .add(SOUL_SANDSTONE_BRICKS.wall())
             .add(SMALL_SOUL_SANDSTONE_BRICKS.wall());
 
-        this.valueLookupBuilder(BlockTags.FLOWER_POTS)
+        this.tag(BlockTags.FLOWER_POTS)
             .add(POTTED_WHITE_OAK_SAPLING)
             .add(POTTED_RAINBOW_ROSE)
             .add(POTTED_LEGACY_ROSE)
             .add(POTTED_LEGACY_BLUE_ROSE);
 
-        this.valueLookupBuilder(BlockTags.ICE)
+        this.tag(BlockTags.ICE)
             .add(PACKED_ICE_BRICKS.block())
             .add(CHISELED_PACKED_ICE)
             .add(PACKED_ICE_PILLAR);
 
-        this.valueLookupBuilder(BlockTags.BEACON_BASE_BLOCKS)
+        this.tag(BlockTags.BEACON_BASE_BLOCKS)
             .add(LEGACY_GOLD_BLOCK)
             .add(LEGACY_EXPLOSION_PROOF_GOLD_BLOCK)
             .add(LEGACY_IRON_BLOCK)
@@ -911,18 +912,18 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .addAll(bssBundle(DIAMOND_BRICKS))
             .addAll(bssBundle(NETHERITE_BRICKS));
 
-        this.valueLookupBuilder(BlockTags.ANIMALS_SPAWNABLE_ON)
+        this.tag(BlockTags.ANIMALS_SPAWNABLE_ON)
             .add(LEGACY_GRASS_BLOCK)
             .add(LEGACY_FIRST_GRASS_BLOCK);
 
-        this.valueLookupBuilder(BlockTags.BEE_ATTRACTIVE)
+        this.tag(BlockTags.BEE_ATTRACTIVE)
             .add(RAINBOW_ROSE)
             .add(LEGACY_ROSE)
             .add(LEGACY_BLUE_ROSE)
             .add(FLOWERING_AZALEA_HEDGE);
 
-        this.valueLookupBuilder(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(RAINBOW_PETALS);
-        this.valueLookupBuilder(BlockTags.GUARDED_BY_PIGLINS)
+        this.tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS).add(RAINBOW_PETALS);
+        this.tag(BlockTags.GUARDED_BY_PIGLINS)
             .add(LEGACY_GOLD_BLOCK)
             .add(LEGACY_EXPLOSION_PROOF_GOLD_BLOCK)
             .add(GOLDEN_CHAIN)
@@ -937,13 +938,13 @@ public class BlockusBlockTagProvider extends FabricTagsProvider.BlockTagsProvide
             .add(GOLDEN_APPLE_CRATE)
             .add(GOLDEN_CARROT_CRATE);
 
-        this.valueLookupBuilder(BlockTags.PIGLIN_REPELLENTS)
+        this.tag(BlockTags.PIGLIN_REPELLENTS)
             .add(SOUL_LANTERN_BLOCK)
             .add(SOUL_O_LANTERN);
 
-        this.valueLookupBuilder(BlockTags.CANNOT_SUPPORT_SEAGRASS).add(FROZEN_MAGMA_BLOCK);
-        this.valueLookupBuilder(BlockTags.CANNOT_SUPPORT_KELP).add(FROZEN_MAGMA_BLOCK);
-        this.valueLookupBuilder(BlockTags.HAPPY_GHAST_AVOIDS).add(FROZEN_MAGMA_BLOCK);
+        this.tag(BlockTags.CANNOT_SUPPORT_SEAGRASS).add(FROZEN_MAGMA_BLOCK);
+        this.tag(BlockTags.CANNOT_SUPPORT_KELP).add(FROZEN_MAGMA_BLOCK);
+        this.tag(BlockTags.HAPPY_GHAST_AVOIDS).add(FROZEN_MAGMA_BLOCK);
     }
 
     public static Block[] bsswBundle(BSSWBundle block) {

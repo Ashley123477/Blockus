@@ -31,5 +31,6 @@
       ],
       "rolls": 6.0
     }
-  ]
+  ],
+  "random_sequence": "blockus:blocks/legacy_nether_reactor_core"
 }

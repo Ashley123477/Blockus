@@ -15,8 +15,6 @@ import com.brand.blockus.utils.helper.BlockBuilder;
 import com.brand.blockus.utils.helper.BlockFactory;
 import com.brand.blockus.utils.helper.BlockMaps;
 import com.brand.blockus.utils.helper.WoodMaps;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -208,7 +206,7 @@ public class BlockusBlocks extends BlockFactory {
     public static final Block CHISELED_WATER_BRICKS = registerCopy("chiseled_water_bricks", BlockusBlocks.WATER_BRICKS.block());
 
     // Snow
-    public static final Block SNOW_PATH = registerCopy("snow_path", SnowPathBlock::new, Blocks.SNOW_BLOCK, p -> p.isViewBlocking(Blocks::always).isSuffocating(Blocks::always));
+    public static final Block SNOW_PATH = registerCopy("snow_path", SnowPathBlock::new, Blocks.SNOW_BLOCK, p -> p.isViewBlocking(BlockFactory::always).isSuffocating(BlockFactory::always));
     public static final BSSWBundle SNOW_BRICKS = BSSWBundle.of("snow_bricks", Blocks.SNOW_BLOCK, 0.6f).register();
     public static final Block CHISELED_SNOW_BRICKS = registerCopy("chiseled_snow_bricks", SNOW_BRICKS.block());
     public static final Block SNOW_PILLAR = pillar("snow", SNOW_BRICKS.block());
@@ -378,7 +376,7 @@ public class BlockusBlocks extends BlockFactory {
     public static final BSSWBundle END_TILES = BSSWBundle.of("end_tiles", Blocks.END_STONE_BRICKS).register();
 
     // White Oak Wood
-    public static final WoodType WHITE_OAK_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(Blockus.id("white_oak"), BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(Blockus.id("white_oak")));
+    public static final WoodType WHITE_OAK_WOOD_TYPE = woodType("white_oak", WoodType.OAK);
     public static final Block WHITE_OAK_SAPLING = registerCopy("white_oak_sapling", properties -> new SaplingBlock(BlockusTreeGrower.WHITE_OAK, properties), Blocks.OAK_SAPLING, properties -> properties.pushReaction(PushReaction.DESTROY));
     public static final Block POTTED_WHITE_OAK_SAPLING = pottedPlant("potted_white_oak_sapling", WHITE_OAK_SAPLING);
     public static final Block WHITE_OAK_LOG = registerCopy("white_oak_log", RotatedPillarBlock::new, Blocks.OAK_LOG, properties -> properties.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY));
@@ -389,11 +387,11 @@ public class BlockusBlocks extends BlockFactory {
     public static final WoodBundle WHITE_OAK = WoodBundle.of("white_oak", Blocks.OAK_PLANKS, MapColor.QUARTZ, SoundType.WOOD, WHITE_OAK_WOOD_TYPE, BlockSetType.OAK, true).register();
 
     // Raw Bamboo
-    private static final WoodType RAW_BAMBOO_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.BAMBOO).register(Blockus.id("raw_bamboo"), BlockSetTypeBuilder.copyOf(BlockSetType.BAMBOO).register(Blockus.id("raw_bamboo")));
+    private static final WoodType RAW_BAMBOO_WOOD_TYPE = woodType("raw_bamboo", WoodType.BAMBOO);
     public static final WoodBundle RAW_BAMBOO = WoodBundle.of("raw_bamboo", Blocks.BAMBOO_PLANKS, MapColor.PLANT, SoundType.BAMBOO_WOOD, RAW_BAMBOO_WOOD_TYPE, BlockSetType.BAMBOO, true).register();
 
     // Charred
-    public static final WoodType CHARRED_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK).register(Blockus.id("charred"), BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(Blockus.id("charred")));
+    public static final WoodType CHARRED_WOOD_TYPE = woodType("charred", WoodType.OAK);
     public static final WoodBundle CHARRED = WoodBundle.of("charred", Blocks.OAK_PLANKS, MapColor.TERRACOTTA_GRAY, SoundType.WOOD, CHARRED_WOOD_TYPE, BlockSetType.OAK, false).register();
 
     // Extra Wood Blocks

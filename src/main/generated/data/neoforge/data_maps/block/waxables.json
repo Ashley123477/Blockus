@@ -1,0 +1,124 @@
+{
+  "values": {
+    "blockus:copper_brick_slab": {
+      "waxed": "blockus:waxed_copper_brick_slab"
+    },
+    "blockus:copper_brick_stairs": {
+      "waxed": "blockus:waxed_copper_brick_stairs"
+    },
+    "blockus:copper_brick_wall": {
+      "waxed": "blockus:waxed_copper_brick_wall"
+    },
+    "blockus:copper_bricks": {
+      "waxed": "blockus:waxed_copper_bricks"
+    },
+    "blockus:copper_gate": {
+      "waxed": "blockus:waxed_copper_gate"
+    },
+    "blockus:copper_lantern_block": {
+      "waxed": "blockus:waxed_copper_lantern_block"
+    },
+    "blockus:copper_tuff_brick_slab": {
+      "waxed": "blockus:waxed_copper_tuff_brick_slab"
+    },
+    "blockus:copper_tuff_brick_stairs": {
+      "waxed": "blockus:waxed_copper_tuff_brick_stairs"
+    },
+    "blockus:copper_tuff_brick_wall": {
+      "waxed": "blockus:waxed_copper_tuff_brick_wall"
+    },
+    "blockus:copper_tuff_bricks": {
+      "waxed": "blockus:waxed_copper_tuff_bricks"
+    },
+    "blockus:exposed_copper_brick_slab": {
+      "waxed": "blockus:waxed_exposed_copper_brick_slab"
+    },
+    "blockus:exposed_copper_brick_stairs": {
+      "waxed": "blockus:waxed_exposed_copper_brick_stairs"
+    },
+    "blockus:exposed_copper_brick_wall": {
+      "waxed": "blockus:waxed_exposed_copper_brick_wall"
+    },
+    "blockus:exposed_copper_bricks": {
+      "waxed": "blockus:waxed_exposed_copper_bricks"
+    },
+    "blockus:exposed_copper_gate": {
+      "waxed": "blockus:waxed_exposed_copper_gate"
+    },
+    "blockus:exposed_copper_lantern_block": {
+      "waxed": "blockus:waxed_exposed_copper_lantern_block"
+    },
+    "blockus:exposed_copper_tuff_brick_slab": {
+      "waxed": "blockus:waxed_exposed_copper_tuff_brick_slab"
+    },
+    "blockus:exposed_copper_tuff_brick_stairs": {
+      "waxed": "blockus:waxed_exposed_copper_tuff_brick_stairs"
+    },
+    "blockus:exposed_copper_tuff_brick_wall": {
+      "waxed": "blockus:waxed_exposed_copper_tuff_brick_wall"
+    },
+    "blockus:exposed_copper_tuff_bricks": {
+      "waxed": "blockus:waxed_exposed_copper_tuff_bricks"
+    },
+    "blockus:oxidized_copper_brick_slab": {
+      "waxed": "blockus:waxed_oxidized_copper_brick_slab"
+    },
+    "blockus:oxidized_copper_brick_stairs": {
+      "waxed": "blockus:waxed_oxidized_copper_brick_stairs"
+    },
+    "blockus:oxidized_copper_brick_wall": {
+      "waxed": "blockus:waxed_oxidized_copper_brick_wall"
+    },
+    "blockus:oxidized_copper_bricks": {
+      "waxed": "blockus:waxed_oxidized_copper_bricks"
+    },
+    "blockus:oxidized_copper_gate": {
+      "waxed": "blockus:waxed_oxidized_copper_gate"
+    },
+    "blockus:oxidized_copper_lantern_block": {
+      "waxed": "blockus:waxed_oxidized_copper_lantern_block"
+    },
+    "blockus:oxidized_copper_tuff_brick_slab": {
+      "waxed": "blockus:waxed_oxidized_copper_tuff_brick_slab"
+    },
+    "blockus:oxidized_copper_tuff_brick_stairs": {
+      "waxed": "blockus:waxed_oxidized_copper_tuff_brick_stairs"
+    },
+    "blockus:oxidized_copper_tuff_brick_wall": {
+      "waxed": "blockus:waxed_oxidized_copper_tuff_brick_wall"
+    },
+    "blockus:oxidized_copper_tuff_bricks": {
+      "waxed": "blockus:waxed_oxidized_copper_tuff_bricks"
+    },
+    "blockus:weathered_copper_brick_slab": {
+      "waxed": "blockus:waxed_weathered_copper_brick_slab"
+    },
+    "blockus:weathered_copper_brick_stairs": {
+      "waxed": "blockus:waxed_weathered_copper_brick_stairs"
+    },
+    "blockus:weathered_copper_brick_wall": {
+      "waxed": "blockus:waxed_weathered_copper_brick_wall"
+    },
+    "blockus:weathered_copper_bricks": {
+      "waxed": "blockus:waxed_weathered_copper_bricks"
+    },
+    "blockus:weathered_copper_gate": {
+      "waxed": "blockus:waxed_weathered_copper_gate"
+    },
+    "blockus:weathered_copper_lantern_block": {
+      "waxed": "blockus:waxed_weathered_copper_lantern_block"
+    },
+    "blockus:weathered_copper_tuff_brick_slab": {
+      "waxed": "blockus:waxed_weathered_copper_tuff_brick_slab"
+    },
+    "blockus:weathered_copper_tuff_brick_stairs": {
+      "waxed": "blockus:waxed_weathered_copper_tuff_brick_stairs"
+    },
+    "blockus:weathered_copper_tuff_brick_wall": {
+      "waxed": "blockus:waxed_weathered_copper_tuff_brick_wall"
+    },
+    "blockus:weathered_copper_tuff_bricks": {
+      "waxed": "blockus:waxed_weathered_copper_tuff_bricks"
+    }
+  }
+}

@@ -58,7 +58,7 @@ public record TimberFrameBundle(Map<WoodMaps, TimberFrameVariants> woodMap) {
             Block diagonal = BlockFactory.registerOf(wood.getId() + "_diagonal_timber_frame", OrientableBlockBase::new, properties(planks, wood.data().isBurnable()));
             Block cross = BlockFactory.registerOf(wood.getId() + "_cross_timber_frame", properties(planks, wood.data().isBurnable()));
             Block lattice = BlockFactory.registerCopy(wood.getId() + "_lattice", IronBarsBlock::new, planks);
-            Block grate = BlockFactory.registerCopy(wood.getId() + "_grate", WaterloggedTransparentBlock::new, planks, properties -> properties.noOcclusion().isValidSpawn(Blocks::never).isRedstoneConductor(Blocks::never).isSuffocating(Blocks::never).isViewBlocking(Blocks::never));
+            Block grate = BlockFactory.registerCopy(wood.getId() + "_grate", WaterloggedTransparentBlock::new, planks, properties -> properties.noOcclusion().isValidSpawn(BlockFactory::never).isRedstoneConductor(BlockFactory::never).isSuffocating(BlockFactory::never).isViewBlocking(BlockFactory::never));
 
             woodMap.put(wood, new TimberFrameVariants(block, diagonal, cross, lattice, grate));
         }

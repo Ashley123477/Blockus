@@ -1,0 +1,82 @@
+{
+  "values": {
+    "blockus:acacia_hedge": {
+      "chance": 0.3
+    },
+    "blockus:azalea_hedge": {
+      "chance": 0.3
+    },
+    "blockus:birch_hedge": {
+      "chance": 0.3
+    },
+    "blockus:cherry_hedge": {
+      "chance": 0.3
+    },
+    "blockus:cookie_block": {
+      "chance": 1.0
+    },
+    "blockus:crimson_hedge": {
+      "chance": 0.85
+    },
+    "blockus:dark_oak_hedge": {
+      "chance": 0.3
+    },
+    "blockus:flowering_azalea_hedge": {
+      "chance": 0.5
+    },
+    "blockus:jungle_hedge": {
+      "chance": 0.3
+    },
+    "blockus:legacy_sapling": {
+      "chance": 0.3
+    },
+    "blockus:mangrove_hedge": {
+      "chance": 0.3
+    },
+    "blockus:moss_hedge": {
+      "chance": 0.65
+    },
+    "blockus:oak_hedge": {
+      "chance": 0.3
+    },
+    "blockus:pale_moss_hedge": {
+      "chance": 0.65
+    },
+    "blockus:pale_oak_hedge": {
+      "chance": 0.3
+    },
+    "blockus:rainbow_petals": {
+      "chance": 0.3
+    },
+    "blockus:rainbow_rose": {
+      "chance": 0.65
+    },
+    "blockus:spruce_hedge": {
+      "chance": 0.3
+    },
+    "blockus:thatch": {
+      "chance": 0.75
+    },
+    "blockus:thatch_slab": {
+      "chance": 0.65
+    },
+    "blockus:thatch_stairs": {
+      "chance": 0.75
+    },
+    "blockus:warped_hedge": {
+      "chance": 0.85
+    },
+    "blockus:white_oak_hedge": {
+      "chance": 0.3
+    },
+    "blockus:white_oak_leaves": {
+      "chance": 0.3
+    },
+    "blockus:white_oak_sapling": {
+      "chance": 0.3
+    },
+    "minecraft:bamboo": {
+      "chance": 0.5
+    }
+  }
+}

@@ -8,10 +8,9 @@ import com.brand.blockus.utils.helper.BlockMaps;
 import com.brand.blockus.utils.helper.BlockOrder;
 import com.brand.blockus.utils.helper.WoodMaps;
 import com.google.common.collect.ImmutableMap;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -32,8 +31,8 @@ import java.util.concurrent.CompletableFuture;
 import static com.brand.blockus.registry.content.BlockusBlocks.*;
 
 
-public class BlockusRecipeProvider extends FabricRecipeProvider {
-    public BlockusRecipeProvider(FabricPackOutput result, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class BlockusRecipeProvider extends RecipeProvider.Runner {
+    public BlockusRecipeProvider(PackOutput result, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(result, registriesFuture);
     }
 
@@ -58,7 +57,7 @@ public class BlockusRecipeProvider extends FabricRecipeProvider {
 
     @Override
     protected RecipeProvider createRecipeProvider(HolderLookup.Provider registriesFuture, RecipeOutput output) {
-        return new RecipeProvider(registriesFuture, output) {
+        return new RecipeProvider(registriesFuture, new BlockusRecipeOutput(output)) {
             @Override
             public void buildRecipes() {
 

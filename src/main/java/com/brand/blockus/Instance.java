@@ -2,11 +2,12 @@ package com.brand.blockus;
 
 import com.brand.blockus.registry.content.bundles.*;
 import com.brand.blockus.utils.helper.WoodMaps;
-import net.fabricmc.fabric.api.registry.*;
-import net.fabricmc.fabric.impl.content.registry.OxidizableBlocksRegistryImpl;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
 
@@ -14,57 +15,40 @@ import static com.brand.blockus.registry.content.BlockusBlocks.*;
 
 public class Instance {
     public static void init() {
-
-
-// Burning
-        // Fuel
-        FuelValueEvents.BUILD.register((builder, context) -> {
-            builder.add(Items.DRIED_KELP, 200);
-            builder.add(LEGACY_COAL_BLOCK, 16000);
-            builder.add(CHARCOAL_BLOCK, 16000);
-            builder.add(WOODEN_FRAME, 300);
-            builder.add(Items.PAPER, 100);
-            builder.add(PAPER_DOOR, 100);
-            builder.add(PAPER_TRAPDOOR, 150);
-            builder.add(FRAMED_PAPER_BLOCK, 300);
-            builder.add(PAPER_WALL, 150);
-            builder.add(PAPER_LAMP, 300);
-            builder.add(PAPER_BLOCK, 400);
-        });
+        FireBlock fire = (FireBlock) Blocks.FIRE;
 
         // General
-        FlammableBlockRegistry.getDefaultInstance().add(WOODEN_FRAME, 30, 60);
+        fire.setFlammable(WOODEN_FRAME, 30, 60);
 
         // Small hedges
-        FlammableBlockRegistry.getDefaultInstance().add(OAK_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(ACACIA_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(BIRCH_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(DARK_OAK_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(JUNGLE_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(SPRUCE_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(MANGROVE_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(WHITE_OAK_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(AZALEA_HEDGE, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(FLOWERING_AZALEA_HEDGE, 30, 60);
+        fire.setFlammable(OAK_HEDGE, 30, 60);
+        fire.setFlammable(ACACIA_HEDGE, 30, 60);
+        fire.setFlammable(BIRCH_HEDGE, 30, 60);
+        fire.setFlammable(DARK_OAK_HEDGE, 30, 60);
+        fire.setFlammable(JUNGLE_HEDGE, 30, 60);
+        fire.setFlammable(SPRUCE_HEDGE, 30, 60);
+        fire.setFlammable(MANGROVE_HEDGE, 30, 60);
+        fire.setFlammable(WHITE_OAK_HEDGE, 30, 60);
+        fire.setFlammable(AZALEA_HEDGE, 30, 60);
+        fire.setFlammable(FLOWERING_AZALEA_HEDGE, 30, 60);
 
         // Paper
-        FlammableBlockRegistry.getDefaultInstance().add(FRAMED_PAPER_BLOCK, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(PAPER_WALL, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(PAPER_BLOCK, 30, 60);
-        FlammableBlockRegistry.getDefaultInstance().add(BURNT_PAPER_BLOCK, 5, 60);
+        fire.setFlammable(FRAMED_PAPER_BLOCK, 30, 60);
+        fire.setFlammable(PAPER_WALL, 30, 60);
+        fire.setFlammable(PAPER_BLOCK, 30, 60);
+        fire.setFlammable(BURNT_PAPER_BLOCK, 5, 60);
 
         // Thatch
-        FlammableBlockRegistry.getDefaultInstance().add(THATCH.block(), 60, 20);
-        FlammableBlockRegistry.getDefaultInstance().add(THATCH.slab(), 60, 20);
-        FlammableBlockRegistry.getDefaultInstance().add(THATCH.stairs(), 60, 20);
+        fire.setFlammable(THATCH.block(), 60, 20);
+        fire.setFlammable(THATCH.slab(), 60, 20);
+        fire.setFlammable(THATCH.stairs(), 60, 20);
 
         // Timber frames
         for (TimberFrameBundle bundle : TimberFrameBundle.values()) {
             for (Block block : bundle.all()) {
                 for (var entry : bundle.woodMap().entrySet()) {
                     if (!entry.getKey().data().isBurnable()) continue;
-                    FlammableBlockRegistry.getDefaultInstance().add(block, 5, 20);
-                    FuelValueEvents.BUILD.register((builder, context) -> builder.add(block, 300));
+                    fire.setFlammable(block, 5, 20);
                 }
             }
         }
@@ -72,39 +56,30 @@ public class Instance {
         // Patterned wools
         for (WoolBundle bundle : WoolBundle.values()) {
             for (WoolBundle.WoolVariants blocks : bundle.colorMap().values()) {
-                FlammableBlockRegistry.getDefaultInstance().add(blocks.block(), 30, 60);
-                FlammableBlockRegistry.getDefaultInstance().add(blocks.stairs(), 30, 60);
-                FlammableBlockRegistry.getDefaultInstance().add(blocks.slab(), 30, 60);
-                FlammableBlockRegistry.getDefaultInstance().add(blocks.carpet(), 60, 20);
-                FuelValueEvents.BUILD.register((builder, context) -> {
-                    builder.add(blocks.stairs(), 100);
-                    builder.add(blocks.slab(), 50);
-                });
+                fire.setFlammable(blocks.block(), 30, 60);
+                fire.setFlammable(blocks.stairs(), 30, 60);
+                fire.setFlammable(blocks.slab(), 30, 60);
+                fire.setFlammable(blocks.carpet(), 60, 20);
             }
         }
 
         // Wood set
         for (WoodBundle bundle : WoodBundle.values()) {
             if (bundle.burnable()) {
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.planks(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.stairs(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.slab(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.fence(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.fenceGate(), 5, 20);
-                FuelValueEvents.BUILD.register((builder, context) -> {
-                    builder.add(bundle.fence(), 300);
-                    builder.add(bundle.fenceGate(), 300);
-                    builder.add(bundle.shelf(), 300);
-                });
+                fire.setFlammable(bundle.planks(), 5, 20);
+                fire.setFlammable(bundle.stairs(), 5, 20);
+                fire.setFlammable(bundle.slab(), 5, 20);
+                fire.setFlammable(bundle.fence(), 5, 20);
+                fire.setFlammable(bundle.fenceGate(), 5, 20);
             }
         }
 
         // White oak
-        FlammableBlockRegistry.getDefaultInstance().add(WHITE_OAK_LOG, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_WHITE_OAK_LOG, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(WHITE_OAK_WOOD, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_WHITE_OAK_WOOD, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(WHITE_OAK_LEAVES, 30, 60);
+        fire.setFlammable(WHITE_OAK_LOG, 5, 5);
+        fire.setFlammable(STRIPPED_WHITE_OAK_LOG, 5, 5);
+        fire.setFlammable(WHITE_OAK_WOOD, 5, 5);
+        fire.setFlammable(STRIPPED_WHITE_OAK_WOOD, 5, 5);
+        fire.setFlammable(WHITE_OAK_LEAVES, 30, 60);
 
         // Wooden mosaic
         for (var wood : WoodMaps.values()) {
@@ -112,15 +87,10 @@ public class Instance {
             for (var woodMap : List.of(WOODEN_MOSAIC, MOSSY_PLANKS)) {
                 var bundle = woodMap.get(wood.getId());
                 if (bundle == null) continue;
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.block(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.stairs(), 5, 20);
-                FlammableBlockRegistry.getDefaultInstance().add(bundle.slab(), 5, 20);
+                fire.setFlammable(bundle.block(), 5, 20);
+                fire.setFlammable(bundle.stairs(), 5, 20);
+                fire.setFlammable(bundle.slab(), 5, 20);
 
-                FuelValueEvents.BUILD.register((builder, context) -> {
-                    builder.add(bundle.block(), 300);
-                    builder.add(bundle.stairs(), 300);
-                    builder.add(bundle.slab(), 150);
-                });
             }
         }
 
@@ -129,7 +99,7 @@ public class Instance {
             if (!wood.data().isBurnable()) continue;
             var herringbonePlanks = HERRINGBONE_PLANKS.bundle().get(wood.getId());
             if (herringbonePlanks != null) {
-                FlammableBlockRegistry.getDefaultInstance().add(HERRINGBONE_PLANKS.bundle().get(wood.getId()), 5, 20);
+                fire.setFlammable(HERRINGBONE_PLANKS.bundle().get(wood.getId()), 5, 20);
             }
         }
 
@@ -138,7 +108,7 @@ public class Instance {
             if (!wood.data().isBurnable()) continue;
             var smallLogs = SMALL_LOGS.bundle().get(wood.getId());
             if (smallLogs != null) {
-                FlammableBlockRegistry.getDefaultInstance().add(smallLogs, 5, 5);
+                fire.setFlammable(smallLogs, 5, 5);
             }
         }
 
@@ -148,92 +118,25 @@ public class Instance {
                 if (entry == null) continue;
                 if (!entry.getKey().data().isBurnable()) continue;
                 WoodenPostBundle.WoodenPostVariants variants = entry.getValue();
-                FlammableBlockRegistry.getDefaultInstance().add(variants.block(), 5, 5);
-                FlammableBlockRegistry.getDefaultInstance().add(variants.stripped(), 5, 5);
-                FuelValueEvents.BUILD.register((builder, context) -> {
-                    builder.add(variants.block(), 150);
-                    builder.add(variants.stripped(), 150);
-                });
+                fire.setFlammable(variants.block(), 5, 5);
+                fire.setFlammable(variants.stripped(), 5, 5);
             }
         }
 
         // Legacy blocks
-        FlammableBlockRegistry.getDefaultInstance().add(LEGACY_LOG, 5, 5);
-
-// Composting
-        CompostableRegistry.INSTANCE.add(OAK_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(ACACIA_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(BIRCH_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(DARK_OAK_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(JUNGLE_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(SPRUCE_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(MANGROVE_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(CHERRY_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(PALE_OAK_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(AZALEA_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(WHITE_OAK_HEDGE, 0.30f);
-        CompostableRegistry.INSTANCE.add(WHITE_OAK_LEAVES, 0.30f);
-        CompostableRegistry.INSTANCE.add(WHITE_OAK_SAPLING, 0.30f);
-        CompostableRegistry.INSTANCE.add(LEGACY_SAPLING, 0.30f);
-        CompostableRegistry.INSTANCE.add(RAINBOW_PETALS, 0.30f);
-        CompostableRegistry.INSTANCE.add(Items.BAMBOO, 0.50f);
-        CompostableRegistry.INSTANCE.add(FLOWERING_AZALEA_HEDGE, 0.50f);
-        CompostableRegistry.INSTANCE.add(MOSS_HEDGE, 0.65f);
-        CompostableRegistry.INSTANCE.add(PALE_MOSS_HEDGE, 0.65f);
-        CompostableRegistry.INSTANCE.add(RAINBOW_ROSE, 0.65f);
-        CompostableRegistry.INSTANCE.add(THATCH.slab(), 0.65f);
-        CompostableRegistry.INSTANCE.add(THATCH.block(), 0.75f);
-        CompostableRegistry.INSTANCE.add(THATCH.stairs(), 0.75f);
-        CompostableRegistry.INSTANCE.add(WARPED_HEDGE, 0.85f);
-        CompostableRegistry.INSTANCE.add(CRIMSON_HEDGE, 0.85f);
-        CompostableRegistry.INSTANCE.add(COOKIE_BLOCK, 1.0f);
-
-// Other
-
-        addStrippables();
-        addOxidizables();
-        addFlattenables();
+        fire.setFlammable(LEGACY_LOG, 5, 5);
     }
 
-    public static void addStrippables() {
-        StrippableBlockRegistry.register(WHITE_OAK_LOG, STRIPPED_WHITE_OAK_LOG);
-        StrippableBlockRegistry.register(WHITE_OAK_WOOD, STRIPPED_WHITE_OAK_WOOD);
-        for (WoodenPostBundle bundle : WoodenPostBundle.values()) {
-            for (WoodenPostBundle.WoodenPostVariants variants : bundle.woodMap().values()) {
-                StrippableBlockRegistry.register(variants.block(), variants.stripped());
-            }
+    public static void flattenBlock(BlockEvent.BlockToolModificationEvent event) {
+        if (event.getItemAbility() != ItemAbilities.SHOVEL_FLATTEN) return;
+
+        BlockState state = event.getState();
+        if (state.is(Blocks.DIRT_PATH)) {
+            event.setFinalState(PATH.defaultBlockState());
+        } else if (state.is(PATH)) {
+            event.setFinalState(Blocks.DIRT.defaultBlockState());
+        } else if (state.is(Blocks.SNOW_BLOCK)) {
+            event.setFinalState(SNOW_PATH.defaultBlockState());
         }
-    }
-
-    public static void addFlattenables() {
-        FlattenableBlockRegistry.register(Blocks.DIRT_PATH, PATH.defaultBlockState());
-        FlattenableBlockRegistry.register(PATH, Blocks.DIRT.defaultBlockState());
-        FlattenableBlockRegistry.register(Blocks.SNOW_BLOCK, SNOW_PATH.defaultBlockState());
-    }
-
-    public static void addOxidizables() {
-        registerOxidizable(COPPER_BRICKS, EXPOSED_COPPER_BRICKS, WEATHERED_COPPER_BRICKS, OXIDIZED_COPPER_BRICKS);
-        registerOxidizable(COPPER_TUFF_BRICKS, EXPOSED_COPPER_TUFF_BRICKS, WEATHERED_COPPER_TUFF_BRICKS, OXIDIZED_COPPER_TUFF_BRICKS);
-        COPPER_LANTERN_BLOCK.getOxidizingMap().forEach(OxidizableBlocksRegistryImpl::registerNextStage);
-        COPPER_LANTERN_BLOCK.getWaxingMap().forEach(OxidizableBlocksRegistryImpl::registerWaxable);
-        COPPER_GATE.getOxidizingMap().forEach(OxidizableBlocksRegistryImpl::registerNextStage);
-        COPPER_GATE.getWaxingMap().forEach(OxidizableBlocksRegistryImpl::registerWaxable);
-    }
-
-    public static void registerOxidizable(Block block, Block exposed, Block weathered, Block oxidized, Block waxed, Block exposedwaxed, Block weatheredwaxed, Block oxidizedwaxed) {
-        OxidizableBlocksRegistry.registerNextStage(block, exposed);
-        OxidizableBlocksRegistry.registerNextStage(exposed, weathered);
-        OxidizableBlocksRegistry.registerNextStage(weathered, oxidized);
-        OxidizableBlocksRegistry.registerWaxable(block, waxed);
-        OxidizableBlocksRegistry.registerWaxable(exposed, exposedwaxed);
-        OxidizableBlocksRegistry.registerWaxable(weathered, weatheredwaxed);
-        OxidizableBlocksRegistry.registerWaxable(oxidized, oxidizedwaxed);
-    }
-
-    public static void registerOxidizable(CopperBSSWBundle block, CopperBSSWBundle exposed, CopperBSSWBundle weathered, CopperBSSWBundle oxidized) {
-        registerOxidizable(block.block(), exposed.block(), weathered.block(), oxidized.block(), block.blockWaxed(), exposed.blockWaxed(), weathered.blockWaxed(), oxidized.blockWaxed());
-        registerOxidizable(block.stairs(), exposed.stairs(), weathered.stairs(), oxidized.stairs(), block.stairsWaxed(), exposed.stairsWaxed(), weathered.stairsWaxed(), oxidized.stairsWaxed());
-        registerOxidizable(block.slab(), exposed.slab(), weathered.slab(), oxidized.slab(), block.slabWaxed(), exposed.slabWaxed(), weathered.slabWaxed(), oxidized.slabWaxed());
-        registerOxidizable(block.wall(), exposed.wall(), weathered.wall(), oxidized.wall(), block.wallWaxed(), exposed.wallWaxed(), weathered.wallWaxed(), oxidized.wallWaxed());
     }
 }

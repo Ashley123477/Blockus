@@ -1,7 +1,5 @@
 package com.brand.blockus.blocks.base;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -15,7 +13,6 @@ public class LoveBlock extends Block {
         super(properties);
     }
 
-    @Environment(EnvType.CLIENT)
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (random.nextInt(5) == 0) {
             for (int int_1 = 0; int_1 < random.nextInt(1) + 1; ++int_1) {
